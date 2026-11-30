@@ -1,0 +1,19 @@
+{
+ "app": "multiconvert",
+ "type": "modele",
+ "v": 1,
+ "modele": {
+  "v": 1,
+  "maj": 1796036400000,
+  "id": "vz200p90",
+  "nom": "VMA → temps de passage au 200 m à 90 %",
+  "desc": "À partir de la VMA de l'élève (km/h) : temps à réaliser sur 200 m pour courir à 90 % de VMA. Pratique pour les fractionnés.",
+  "kind": "preset",
+  "preset": "pvma",
+  "p": {
+   "pct": 90,
+   "d": 200
+  },
+  "in": "nombre"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "app": "multiconvert",
+ "type": "modele",
+ "v": 1,
+ "modele": {
+  "v": 1,
+  "maj": 1796036400000,
+  "id": "vz6min",
+  "nom": "Test 6 min → VMA",
+  "desc": "Distance parcourue (en mètres) en 6 minutes → vitesse moyenne en km/h, utilisée comme estimation de la VMA.",
+  "kind": "preset",
+  "preset": "d2v",
+  "p": {
+   "t": "6:00",
+   "u": "kmh"
+  },
+  "in": "nombre"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "app": "creatournoi",
+ "type": "modele",
+ "v": 1,
+ "nom": "Badminton — poules autogérées + phase finale",
+ "desc": "Simple, 4 poules sur 6 terrains, matchs en 11 points. L'élève gestionnaire pilote sa poule dans TournoiTerrain, arbitre désigné parmi les joueurs au repos ; 2 qualifiés par poule.",
+ "cree": "2026-11-30",
+ "cfg": {
+  "gap": true,
+  "refMode": "auto",
+  "selfRun": true,
+  "cpg": 1,
+  "pts": {
+   "w": 3,
+   "d": 1,
+   "l": 0
+  },
+  "sport": "Badminton",
+  "mode": "solo",
+  "format": "groups",
+  "nGroups": 4,
+  "qual": 2,
+  "courts": 6,
+  "label": "Terrain",
+  "dur": 6,
+  "end": "points",
+  "target": 11,
+  "obs": [
+   "Points gagnants",
+   "Fautes directes",
+   "Services ratés"
+  ]
+ }
+}

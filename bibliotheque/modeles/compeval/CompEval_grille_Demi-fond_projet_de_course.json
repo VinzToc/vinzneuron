@@ -1,0 +1,103 @@
+{
+ "app": "CompEval",
+ "version": 1,
+ "grille": {
+  "nom": "Demi-fond – projet de course (lycée)",
+  "activite": "Demi-fond",
+  "mode": "pct",
+  "sur": 20,
+  "arrondi": 0.5,
+  "niveaux": [
+   {
+    "nom": "Non atteint",
+    "couleur": "#e8262b",
+    "pct": 0,
+    "pts": 0
+   },
+   {
+    "nom": "Partiellement atteint",
+    "couleur": "#ffa000",
+    "pct": 40,
+    "pts": 1
+   },
+   {
+    "nom": "Atteint",
+    "couleur": "#76c442",
+    "pct": 75,
+    "pts": 2
+   },
+   {
+    "nom": "Dépassé",
+    "couleur": "#108a2c",
+    "pct": 100,
+    "pts": 3
+   }
+  ],
+  "items": [
+   {
+    "nom": "Respect du projet de course (écart prévu / réalisé)",
+    "pts": 8,
+    "ind": [
+     "Écart supérieur à 15 s",
+     "Écart entre 8 et 15 s",
+     "Écart entre 3 et 8 s",
+     "Écart inférieur à 3 s"
+    ],
+    "p": [
+     0.0,
+     3.2,
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "nom": "Régularité des allures",
+    "pts": 6,
+    "ind": [
+     "Départ trop rapide, effondrement",
+     "Allure irrégulière sur plusieurs tours",
+     "Allure globalement régulière",
+     "Allure maîtrisée, finish possible"
+    ],
+    "p": [
+     0.0,
+     2.4,
+     4.5,
+     6.0
+    ]
+   },
+   {
+    "nom": "Analyse de la performance",
+    "pts": 3,
+    "ind": [
+     "Aucune analyse",
+     "Constat simple (trop vite, trop lent)",
+     "Relie ressenti, FC et temps de passage",
+     "Propose un projet ajusté et argumenté"
+    ],
+    "p": [
+     0.0,
+     1.2,
+     2.25,
+     3.0
+    ]
+   },
+   {
+    "nom": "Rôle d'observateur / chronométreur",
+    "pts": 3,
+    "ind": [
+     "Relevés incomplets",
+     "Relevés justes mais sans retour",
+     "Relevés justes et annonce des temps",
+     "Conseille le coureur pendant l'effort"
+    ],
+    "p": [
+     0.0,
+     1.2,
+     2.25,
+     3.0
+    ]
+   }
+  ]
+ }
+}

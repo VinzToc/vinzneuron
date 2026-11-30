@@ -1,0 +1,103 @@
+{
+ "app": "CompEval",
+ "version": 1,
+ "grille": {
+  "nom": "Badminton – AFL1 cycle 4",
+  "activite": "Badminton",
+  "mode": "pct",
+  "sur": 20,
+  "arrondi": 0.5,
+  "niveaux": [
+   {
+    "nom": "Non atteint",
+    "couleur": "#e8262b",
+    "pct": 0,
+    "pts": 0
+   },
+   {
+    "nom": "Partiellement atteint",
+    "couleur": "#ffa000",
+    "pct": 40,
+    "pts": 1
+   },
+   {
+    "nom": "Atteint",
+    "couleur": "#76c442",
+    "pct": 75,
+    "pts": 2
+   },
+   {
+    "nom": "Dépassé",
+    "couleur": "#108a2c",
+    "pct": 100,
+    "pts": 3
+   }
+  ],
+  "items": [
+   {
+    "nom": "Rompre l'échange : variété et précision des frappes",
+    "pts": 8,
+    "ind": [
+     "Renvoie au centre, frappes peu variées",
+     "Varie parfois longueur ou direction",
+     "Utilise volontairement dégagé et amorti pour déplacer l'adversaire",
+     "Enchaîne des frappes variées pour créer puis exploiter la rupture"
+    ],
+    "p": [
+     0.0,
+     3.2,
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "nom": "Se déplacer et se replacer",
+    "pts": 6,
+    "ind": [
+     "Reste statique, frappe en retard",
+     "Se déplace vers le volant sans se replacer",
+     "Se replace au centre après chaque frappe",
+     "Anticipe la trajectoire et se replace en équilibre"
+    ],
+    "p": [
+     0.0,
+     2.4,
+     4.5,
+     6.0
+    ]
+   },
+   {
+    "nom": "Analyser son match et faire des choix",
+    "pts": 3,
+    "ind": [
+     "Ne sait pas dire où il perd ses points",
+     "Repère une faiblesse de l'adversaire",
+     "Exploite une faiblesse repérée",
+     "Ajuste son projet de jeu en cours de match"
+    ],
+    "p": [
+     0.0,
+     1.2,
+     2.25,
+     3.0
+    ]
+   },
+   {
+    "nom": "Arbitrer / observer",
+    "pts": 3,
+    "ind": [
+     "Annonce peu fiable du score",
+     "Score juste mais hésitant",
+     "Score et fautes annoncés justement",
+     "Arbitre en autonomie, conseille le joueur observé"
+    ],
+    "p": [
+     0.0,
+     1.2,
+     2.25,
+     3.0
+    ]
+   }
+  ]
+ }
+}

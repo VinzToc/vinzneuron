@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VinZ'Neuron — MesAppsEPS Prof & Élève : les applis numériques du prof d'EPS</title>
+<meta name="description" content="Des applications gratuites, hors ligne et sans compte, créées par un prof d'EPS : évaluation par compétences, tournois, minuteurs, statistiques, suivi de séances. Tutos vidéo et bibliothèque de modèles.">
+<meta property="og:title" content="VinZ'Neuron — les applis numériques du prof d'EPS">
+<meta property="og:description" content="MesAppsEPS Prof, MesAppsEPS Élève, tutos vidéo et bibliothèque de modèles à partager.">
+<meta property="og:image" content="assets/logo-vinzneuron.png">
+<meta name="theme-color" content="#FDF6EF">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vinz.css">
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i></div>
+
+<!-- ═══ NAVIGATION ═══ -->
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="assets/logo-vinzneuron.png" alt=""><span>VinZ'<em>Neuron</em></span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul>
+      <li><a href="#portails">Les portails</a></li>
+      <li><a href="#applis">Les applis</a></li>
+      <li><a href="#tutos">Tutos vidéo</a></li>
+      <li><a href="bibliotheque.html">Bibliothèque</a></li>
+      <li class="hide-md"><a href="#fabrique">Fabrique</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-prof btn-sm" href="https://vinztoc.github.io/Mes_Apps_EPS/" target="_blank" rel="noopener">Espace Prof ↗</a>
+      <a class="btn btn-eleve btn-sm" href="https://vinztoc.github.io/Applis_EPS_Eleves/" target="_blank" rel="noopener">Espace Élève ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><b></b>EPS · Numérique · IA</span>
+      <h1>Des applis faites par un prof d'EPS, <em>pour le terrain</em>.</h1>
+      <p class="sub">Évaluer par compétences, lancer un tournoi, rythmer une séance, observer et compter les actions des élèves… Deux portails, une vingtaine d'applis gratuites, utilisables <strong>sans compte et hors connexion</strong>.</p>
+      <div class="actions">
+        <a class="btn btn-prof" href="https://vinztoc.github.io/Mes_Apps_EPS/" target="_blank" rel="noopener">👩‍🏫 MesAppsEPS Prof</a>
+        <a class="btn btn-eleve" href="https://vinztoc.github.io/Applis_EPS_Eleves/" target="_blank" rel="noopener">🧑‍🎓 MesAppsEPS Élève</a>
+        <a class="btn btn-ghost" href="#tutos">▶ Voir les tutos</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong id="nProf">21</strong><span>applis pour le prof</span></div>
+        <div class="fact"><strong id="nEleve">13</strong><span>applis pour les élèves</span></div>
+        <div class="fact"><strong>0<em> compte</em></strong><span>à créer, pour personne</span></div>
+        <div class="fact"><strong>100<em>%</em></strong><span>utilisable hors ligne</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <a class="pcard prof" href="https://vinztoc.github.io/Mes_Apps_EPS/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/portail-prof.png" alt=""><span>MesAppsEPS Prof <b>↗</b></span></a>
+      <a class="pcard eleve" href="https://vinztoc.github.io/Applis_EPS_Eleves/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/portail-eleve.png" alt=""><span>MesAppsEPS Élève <b>↗</b></span></a>
+      <img class="hero-logo" src="assets/logo-vinzneuron.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PORTAILS ═══ -->
+<section class="sec" id="portails" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div>
+        <span class="kicker">Deux portails, un seul écosystème</span>
+        <h2 class="t">Un espace pour le prof,<br>un espace pour <em>les élèves</em></h2>
+      </div>
+      <p class="lead">Les applis prof partagent la même liste d'élèves et la même base de données. Les applis élèves s'échangent avec le prof par QR code ou par fichier.</p>
+    </div>
+    <div class="portals">
+      <article class="portal prof rv">
+        <div class="top"><img src="assets/portail-prof.png" alt="Logo MesAppsEPS Prof"><div><div class="who">Pour l'enseignant</div><h3>MesAppsEPS Prof</h3></div></div>
+        <p>La boîte à outils numériques du prof d'EPS : toutes vos applis au même endroit, branchées sur votre liste de classes.</p>
+        <ul>
+          <li><i>📋</i><span><strong>Import de la liste Pronote</strong> une seule fois, réutilisée par toutes les applis.</span></li>
+          <li><i>🔗</i><span><strong>Applis connectées</strong> : une évaluation CompEval remonte dans SuiviProf, CreaTournoi pilote TournoiTerrain…</span></li>
+          <li><i>💾</i><span><strong>Sauvegarde complète</strong> et export .xlsx de toutes les données.</span></li>
+          <li><i>📲</i><span><strong>QR code du portail élèves</strong> à projeter en classe.</span></li>
+        </ul>
+        <div class="foot">
+          <a class="btn btn-white" href="https://vinztoc.github.io/Mes_Apps_EPS/" target="_blank" rel="noopener">Ouvrir l'espace Prof ↗</a>
+          <span class="count" id="cProf">21 applis</span>
+        </div>
+      </article>
+      <article class="portal eleve rv">
+        <div class="top"><img src="assets/portail-eleve.png" alt="Logo MesAppsEPS Élève"><div><div class="who">Pour les élèves</div><h3>MesAppsEPS Élève</h3></div></div>
+        <p>Un portail à part, sur le téléphone ou la tablette de l'élève : il s'identifie simplement, pratique, puis remet ses données au prof.</p>
+        <ul>
+          <li><i>🙋</i><span><strong>Aucun compte</strong> : nom, prénom, classe… ou rien du tout.</span></li>
+          <li><i>🔒</i><span><strong>Base séparée</strong> de celle du prof, aucune liste Pronote sur l'appareil.</span></li>
+          <li><i>📤</i><span><strong>Fichier .xlsx ou QR code</strong> remis au prof en fin de séance.</span></li>
+          <li><i>🏆</i><span>Carnet de step, tables de marque UNSS, cartes de tirs, BallStar…</span></li>
+        </ul>
+        <div class="foot">
+          <div class="qr"><img src="assets/qr-eleves.png" alt="QR code du portail MesAppsEPS Élève"><span>À scanner<br>par les élèves</span></div>
+          <a class="btn btn-white" href="https://vinztoc.github.io/Applis_EPS_Eleves/" target="_blank" rel="noopener">Ouvrir l'espace Élève ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMMENT ÇA MARCHE ═══ -->
+<section class="sec" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:2.2rem">
+      <span class="kicker">Comment ça circule</span>
+      <h2 class="t">De la liste de classe <em>au bilan</em>, en 4 temps</h2>
+    </div>
+    <div class="flow">
+      <div class="step rv"><h3>Importer sa liste</h3><p>Export Pronote déposé une fois dans MesAppsEPS Prof : classes et groupes sont prêts pour toutes les applis.</p></div>
+      <div class="step rv"><h3>Utiliser les applis</h3><p>Appel, évaluation, tournoi, minuteur, stats… tout s'enregistre sur l'appareil, même sans réseau au gymnase.</p></div>
+      <div class="step rv"><h3>Faire participer les élèves</h3><p>Ils ouvrent MesAppsEPS Élève, observent, arbitrent, renseignent leur carnet puis renvoient un QR ou un fichier.</p></div>
+      <div class="step rv"><h3>Exporter, sauvegarder</h3><p>Un classeur .xlsx par appli, une sauvegarde complète à garder, et des modèles à partager dans la bibliothèque.</p></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><b>📴</b><div><strong>Hors ligne</strong><span>Applis installables (PWA), elles fonctionnent sans connexion.</span></div></div>
+      <div class="pillar rv"><b>🛡️</b><div><strong>Données sur l'appareil</strong><span>Aucun serveur, aucune donnée d'élève envoyée en ligne.</span></div></div>
+      <div class="pillar rv"><b>🆓</b><div><strong>Gratuit, sans compte</strong><span>Ni inscription, ni publicité, ni abonnement.</span></div></div>
+      <div class="pillar rv"><b>🧪</b><div><strong>Testé en classe</strong><span>Chaque appli répond à un vrai besoin de cours d'EPS.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LES APPLIS ═══ -->
+<section class="sec band-white" id="applis">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div>
+        <span class="kicker">Le catalogue</span>
+        <h2 class="t">Toutes les applis, <em>en un coup d'œil</em></h2>
+      </div>
+      <p class="lead">La liste se met à jour toute seule : dès qu'une appli rejoint un portail, elle apparaît ici.</p>
+    </div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Portail">
+        <button class="p" data-portail="prof" aria-pressed="true">👩‍🏫 Prof</button>
+        <button class="e" data-portail="eleves" aria-pressed="false">🧑‍🎓 Élève</button>
+      </div>
+      <div class="chips" id="cats" role="group" aria-label="Catégories"></div>
+      <label class="search"><span class="sr">Rechercher une appli</span><input id="q" type="search" placeholder="Rechercher une appli…"></label>
+    </div>
+    <div class="apps" id="apps" aria-live="polite"></div>
+    <p class="live" id="live"><i></i><span>Chargement du catalogue…</span></p>
+  </div>
+</section>
+
+<!-- ═══ TUTOS VIDÉO ═══ -->
+<section class="sec dark" id="tutos">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div>
+        <span class="kicker">Tutos vidéo</span>
+        <h2 class="t" style="color:var(--cream)">Prendre en main une appli <em>en quelques minutes</em></h2>
+      </div>
+      <p class="lead">Des tutos courts, tirés de la chaîne YouTube VinZ'Neuron, pour démarrer vite et aller plus loin.</p>
+    </div>
+    <div class="tutos">
+      <div class="player" id="player"></div>
+      <div class="tlist" id="tlist" role="list"></div>
+    </div>
+    <div class="yt-cta rv">
+      <p>📺 Numérique, IA, création d'applis, EPS… toutes les vidéos sont sur la chaîne.</p>
+      <a class="btn btn-o" href="https://www.youtube.com/@vinz_neuron" target="_blank" rel="noopener">S'abonner à la chaîne ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BIBLIOTHÈQUE (accroche) ═══ -->
+<section class="sec" id="bibliotheque">
+  <div class="wrap">
+    <div class="libband rv">
+      <div style="position:relative;z-index:1">
+        <span class="kicker" style="color:#fff">Nouveau · Bibliothèque de modèles</span>
+        <h2>Ne repartez plus de zéro.</h2>
+        <p>Grilles CompEval, séances TabaTimer, panneaux StatPanel, formules de tournoi CreaTournoi, barèmes MultiConvert… Téléchargez un modèle prêt à l'emploi, importez-le dans l'appli, adaptez-le. Et partagez les vôtres avec les collègues.</p>
+        <a class="btn btn-ink" href="bibliotheque.html">Explorer la bibliothèque →</a>
+      </div>
+      <div class="libstats" id="libstats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FABRIQUE & COMMUNAUTÉ ═══ -->
+<section class="sec" id="fabrique" style="padding-top:1rem">
+  <div class="wrap fab">
+    <div class="rv">
+      <span class="kicker">La Fabrique d'applis EPS</span>
+      <h2 class="t">Une idée d'appli ? <em>Fabriquez-la.</em></h2>
+      <p class="lead">FabrikApplis EPS accompagne les collègues — même débutants en numérique — pour créer leur propre outil avec l'IA, à partir d'un besoin réel de cours, puis le publier dans les portails.</p>
+      <div class="fab-steps">
+        <div><b>1</b><div><strong>Besoin</strong><span>Pour qui, quelle situation problème, quel critère de réussite.</span></div></div>
+        <div><b>2</b><div><strong>Conception</strong><span>Prof ou élèves, appareils, données à enregistrer.</span></div></div>
+        <div><b>3</b><div><strong>Création avec Claude</strong><span>Le cahier des charges devient une appli qui fonctionne.</span></div></div>
+        <div><b>4</b><div><strong>Publication & vérification</strong><span>En ligne sur GitHub Pages, branchée sur MesAppsEPS.</span></div></div>
+      </div>
+      <a class="btn btn-o" href="https://vinztoc.github.io/Fabrique_Applis_EPS/" target="_blank" rel="noopener">Ouvrir la Fabrique ↗</a>
+    </div>
+    <div class="commu rv">
+      <h3>🤝 Les applis de la communauté</h3>
+      <p>Créées par des collègues avec la Fabrique, elles rejoignent les portails.</p>
+      <div class="apps" id="commu"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ À PROPOS ═══ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="about rv">
+      <img src="assets/logo-vinzneuron.png" alt="Logo VinZ'Neuron">
+      <div>
+        <span class="kicker">Qui est derrière ?</span>
+        <h2>VinZ'Neuron, numérique & IA pour l'éducation… mais pas que.</h2>
+        <p>Prof d'EPS, je conçois des outils simples pour les situations réelles du gymnase et du stade, et je partage en vidéo ce que j'apprends sur le numérique, l'IA et la création d'applis. Une remarque, un bug, une idée ? Écrivez-moi.</p>
+        <div class="socials">
+          <a class="btn btn-o" href="https://www.youtube.com/@vinz_neuron" target="_blank" rel="noopener">▶ YouTube</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/vinzneuron/" target="_blank" rel="noopener">◎ Instagram</a>
+          <a class="btn btn-ghost" href="mailto:vinzneuron@gmail.com">✉ vinzneuron@gmail.com</a>
+          <a class="btn btn-ghost" href="https://vinztoc.github.io/VinzApps/" target="_blank" rel="noopener">✦ VinZ Apps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══ PIED DE PAGE ═══ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="index.html" class="brand"><img src="assets/logo-vinzneuron.png" alt=""><span>VinZ'<em>Neuron</em></span></a>
+        <p class="d">Des applis numériques gratuites, pensées par un prof d'EPS pour les profs et leurs élèves.</p>
+      </div>
+      <div><h4>Portails</h4><ul>
+        <li><a href="https://vinztoc.github.io/Mes_Apps_EPS/" target="_blank" rel="noopener">MesAppsEPS Prof</a></li>
+        <li><a href="https://vinztoc.github.io/Applis_EPS_Eleves/" target="_blank" rel="noopener">MesAppsEPS Élève</a></li>
+        <li><a href="https://vinztoc.github.io/Fabrique_Applis_EPS/" target="_blank" rel="noopener">Fabrique d'applis EPS</a></li>
+        <li><a href="https://vinztoc.github.io/VinzApps/" target="_blank" rel="noopener">VinZ Apps</a></li>
+      </ul></div>
+      <div><h4>Ressources</h4><ul>
+        <li><a href="#tutos">Tutos vidéo</a></li>
+        <li><a href="bibliotheque.html">Bibliothèque de modèles</a></li>
+        <li><a href="bibliotheque.html#proposer">Proposer un modèle</a></li>
+        <li><a href="https://www.youtube.com/@vinz_neuron" target="_blank" rel="noopener">Chaîne YouTube</a></li>
+      </ul></div>
+      <div><h4>Infos</h4><ul>
+        <li><a href="https://vinztoc.github.io/Mes_Apps_EPS/confidentialite.html" target="_blank" rel="noopener">Confidentialité (Prof)</a></li>
+        <li><a href="https://vinztoc.github.io/Applis_EPS_Eleves/confidentialite.html" target="_blank" rel="noopener">Confidentialité (Élève)</a></li>
+        <li><a href="https://vinztoc.github.io/Mes_Apps_EPS/contact.html" target="_blank" rel="noopener">Contact</a></li>
+        <li><a href="https://www.instagram.com/vinzneuron/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul></div>
+    </div>
+    <div class="bottom"><span>© <span data-year>2026</span> VinZ'Neuron — fait avec ♥ pour l'EPS</span><span>Aucun cookie · aucune donnée collectée sur ce site</span></div>
+  </div>
+</footer>
+
+<script src="assets/apps-secours.js"></script>
+<script src="assets/videos.js"></script>
+<script src="bibliotheque/catalogue.js"></script>
+<script src="assets/vinz.js"></script>
+<script>
+(function () {
+  const { esc, norm, grad } = VZ;
+  const PORTAILS = {
+    prof:   { base: 'https://vinztoc.github.io/Mes_Apps_EPS/' },
+    eleves: { base: 'https://vinztoc.github.io/Applis_EPS_Eleves/' }
+  };
+  const TUTOS = (window.TUTOS || []);
+  const BIB = window.BIBLIO || { modeles: [], applis: {} };
+  const data = { prof: [], eleves: [], communaute: [] };
+  let portail = 'prof', cat = '', q = '';
+
+  /* ── chargement des catalogues à jour depuis les portails (secours : copie locale) ── */
+  const get = (url) => Promise.race([
+    fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }),
+    new Promise((_, rej) => setTimeout(() => rej('timeout'), 6000))
+  ]);
+  const clean = (list, base) => (Array.isArray(list) ? list : [])
+    .filter(a => a && a.url && a.id !== 'exemple')
+    .map(a => Object.assign({}, a, { iconUrl: a.icon ? new URL(a.icon, base).href : '' }));
+
+  Promise.allSettled([
+    get(PORTAILS.prof.base + 'apps.json'),
+    get(PORTAILS.eleves.base + 'apps.json'),
+    get(PORTAILS.prof.base + 'communaute.json')
+  ]).then(([p, e, c]) => {
+    const S = window.APPS_SECOURS || {};
+    const live = p.status === 'fulfilled' && e.status === 'fulfilled';
+    data.prof = clean(p.status === 'fulfilled' ? p.value : S.prof, PORTAILS.prof.base);
+    data.eleves = clean(e.status === 'fulfilled' ? e.value : S.eleves, PORTAILS.eleves.base);
+    data.communaute = clean(c.status === 'fulfilled' ? c.value : S.communaute, PORTAILS.prof.base);
+    const L = document.getElementById('live');
+    L.classList.toggle('off', !live);
+    L.querySelector('span').textContent = live ? 'Catalogue lu en direct depuis les portails.' : 'Catalogue hors ligne (copie locale) — les portails sont momentanément injoignables.';
+    document.getElementById('nProf').textContent = data.prof.length;
+    document.getElementById('nEleve').textContent = data.eleves.length;
+    document.getElementById('cProf').textContent = data.prof.length + ' applis';
+    renderCats(); renderApps(); renderCommu();
+  });
+
+  /* icône introuvable → pastille emoji aux couleurs de l'appli */
+  document.addEventListener('error', e => {
+    const im = e.target; if (!(im instanceof HTMLImageElement) || !im.classList.contains('ic')) return;
+    const s = document.createElement('span'); s.className = 'ic'; s.style.background = im.dataset.grad; s.textContent = im.dataset.emoji || '📱'; im.replaceWith(s);
+  }, true);
+
+  /* ── catalogue d'applis ── */
+  const tutoFor = id => TUTOS.find(t => t.app === id && t.id);
+  const modelsFor = id => (BIB.modeles || []).filter(m => m.app === id).length;
+  const iconHTML = a => a.iconUrl
+    ? `<img class="ic" src="${esc(a.iconUrl)}" alt="" loading="lazy" data-emoji="${esc(a.emoji || '📱')}" data-grad="${esc(grad(a.couleur))}">`
+    : `<span class="ic" style="background:${grad(a.couleur)}">${esc(a.emoji || '📱')}</span>`;
+  function card(a, extra = '') {
+    const t = tutoFor(a.id), n = modelsFor(a.id);
+    return `<article class="app">
+      <div class="h">${iconHTML(a)}<div><h3>${esc(a.nom)}</h3><div class="cat">${esc(a.categorie || 'Outils')}${extra}</div></div></div>
+      <p>${esc(a.desc)}</p>
+      <div class="b">
+        <a class="btn btn-ink btn-sm" href="${esc(a.url)}" target="_blank" rel="noopener">Ouvrir ↗</a>
+        ${t ? `<a class="badge yt" href="#tutos" data-tuto="${esc(t.id)}">▶ Tuto</a>` : ''}
+        ${n ? `<a class="badge lib" href="bibliotheque.html?app=${encodeURIComponent(a.id)}">📚 ${n} modèle${n > 1 ? 's' : ''}</a>` : ''}
+      </div></article>`;
+  }
+  function renderCats() {
+    const list = data[portail], counts = {};
+    list.forEach(a => { const c = a.categorie || 'Outils'; counts[c] = (counts[c] || 0) + 1; });
+    const cats = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'fr'));
+    if (cat && !counts[cat]) cat = '';
+    document.getElementById('cats').innerHTML =
+      `<button class="chip" data-cat="" aria-pressed="${!cat}">Toutes <small>${list.length}</small></button>` +
+      cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${cat === c}">${esc(c)} <small>${counts[c]}</small></button>`).join('');
+  }
+  function renderApps() {
+    const nq = norm(q);
+    const list = data[portail].filter(a => (!cat || (a.categorie || 'Outils') === cat) && (!nq || norm(a.nom + ' ' + a.desc + ' ' + a.categorie).includes(nq)));
+    document.getElementById('apps').innerHTML = list.length ? list.map(a => card(a)).join('') : '<p class="empty">Aucune appli ne correspond à cette recherche.</p>';
+  }
+  function renderCommu() {
+    const box = document.getElementById('commu');
+    box.innerHTML = data.communaute.length
+      ? data.communaute.map(a => card(a, a.auteur ? ' · par ' + esc(a.auteur) : '')).join('')
+      : '<p class="empty">Les premières applis de collègues arrivent bientôt… et pourquoi pas la vôtre ?</p>';
+  }
+  document.querySelector('.seg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    portail = b.dataset.portail;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderCats(); renderApps();
+  });
+  document.getElementById('cats').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.cat; renderCats(); renderApps();
+  });
+  document.getElementById('q').addEventListener('input', e => { q = e.target.value; renderApps(); });
+
+  /* ── tutos vidéo (lecteur « léger » : YouTube n'est chargé qu'au clic) ── */
+  const player = document.getElementById('player'), tlist = document.getElementById('tlist');
+  const thumb = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+  let cur = 0;
+  function show(i, autoplay) {
+    const t = TUTOS[i]; if (!t) { player.innerHTML = ''; return; }
+    cur = i;
+    if (t.id && autoplay) {
+      player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.id)}?autoplay=1&rel=0" title="${esc(t.titre)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    } else if (t.id) {
+      player.innerHTML = `<button class="poster" style="background-image:url('${thumb(t.id)}')" aria-label="Lire : ${esc(t.titre)}"><span class="play"></span><span class="cap">${esc(t.titre)}</span></button>`;
+      player.querySelector('.poster').onclick = () => show(i, true);
+    } else {
+      player.innerHTML = `<a class="poster soon" href="https://www.youtube.com/@vinz_neuron" target="_blank" rel="noopener"><span class="play"></span><span class="cap">${esc(t.titre)}<br><small style="font-family:var(--body);font-size:.85rem;opacity:.75">Vidéo à venir — en attendant, toute la chaîne est ici ↗</small></span></a>`;
+    }
+    tlist.querySelectorAll('.titem').forEach((b, j) => b.setAttribute('aria-current', j === i));
+  }
+  tlist.innerHTML = TUTOS.map((t, i) => `<button class="titem" role="listitem" data-i="${i}">
+      <span class="th" style="${t.id ? `background-image:url('${thumb(t.id)}')` : ''}">${t.id ? '' : '⏳'}</span>
+      <span><strong>${esc(t.titre)}</strong><small>${t.id ? (t.duree ? '▶ ' + esc(t.duree) : '▶ Regarder') : 'Bientôt en ligne'}</small></span>
+    </button>`).join('');
+  tlist.addEventListener('click', e => { const b = e.target.closest('.titem'); if (b) show(+b.dataset.i, true); });
+  const firstVideo = Math.max(0, TUTOS.findIndex(t => t.id));
+  show(firstVideo, false);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-tuto]'); if (!b) return;
+    const i = TUTOS.findIndex(t => t.id === b.dataset.tuto); if (i >= 0) show(i, true);
+  });
+
+  /* ── chiffres de la bibliothèque ── */
+  const ls = document.getElementById('libstats');
+  const ok = Object.entries(BIB.applis || {}).filter(([, a]) => a.statut === 'ok');
+  ls.innerHTML = ok.map(([id, a]) => {
+    const n = (BIB.modeles || []).filter(m => m.app === id).length;
+    return `<a class="libstat" href="bibliotheque.html?app=${id}"><img src="${esc(a.icon)}" alt=""><div><strong>${n}</strong><span>${esc(a.type)} · ${esc(a.nom)}</span></div></a>`;
+  }).join('') + `<a class="libstat" href="bibliotheque.html#proposer"><span style="font-size:2rem;width:44px;text-align:center">＋</span><div><strong>Vous ?</strong><span>Proposer un modèle</span></div></a>`;
+})();
+</script>
+</body>
+</html>

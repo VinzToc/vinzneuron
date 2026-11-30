@@ -1,0 +1,84 @@
+{
+ "app": "multiconvert",
+ "type": "modele",
+ "v": 1,
+ "modele": {
+  "v": 1,
+  "maj": 1796036400000,
+  "id": "vzvmanote",
+  "nom": "Barème VMA → note /20 (filles / garçons)",
+  "desc": "Exemple de barème progressif à adapter à vos classes : la note monte régulièrement entre les seuils.",
+  "kind": "bareme",
+  "bareme": {
+   "in": "vitesse",
+   "dir": "max",
+   "mode": "lin",
+   "sur": 20,
+   "pas": 0.5,
+   "sexe": true,
+   "rows": {
+    "T": [],
+    "G": [
+     [
+      9,
+      2
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      11.5,
+      8
+     ],
+     [
+      13,
+      12
+     ],
+     [
+      14.5,
+      16
+     ],
+     [
+      16,
+      19
+     ],
+     [
+      17,
+      20
+     ]
+    ],
+    "F": [
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      10.5,
+      8
+     ],
+     [
+      11.5,
+      12
+     ],
+     [
+      13,
+      16
+     ],
+     [
+      14,
+      19
+     ],
+     [
+      15,
+      20
+     ]
+    ]
+   }
+  }
+ }
+}

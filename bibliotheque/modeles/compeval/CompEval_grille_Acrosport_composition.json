@@ -1,0 +1,103 @@
+{
+ "app": "CompEval",
+ "version": 1,
+ "grille": {
+  "nom": "Acrosport – composition collective",
+  "activite": "Acrosport",
+  "mode": "pct",
+  "sur": 20,
+  "arrondi": 0.5,
+  "niveaux": [
+   {
+    "nom": "Non atteint",
+    "couleur": "#e8262b",
+    "pct": 0,
+    "pts": 0
+   },
+   {
+    "nom": "Partiellement atteint",
+    "couleur": "#ffa000",
+    "pct": 40,
+    "pts": 1
+   },
+   {
+    "nom": "Atteint",
+    "couleur": "#76c442",
+    "pct": 75,
+    "pts": 2
+   },
+   {
+    "nom": "Dépassé",
+    "couleur": "#108a2c",
+    "pct": 100,
+    "pts": 3
+   }
+  ],
+  "items": [
+   {
+    "nom": "Composition : figures et liaisons",
+    "pts": 7,
+    "ind": [
+     "Figures isolées, sans liaison",
+     "Quelques liaisons simples",
+     "Enchaînement fluide avec éléments de liaison",
+     "Composition originale, liaisons variées et rythmées"
+    ],
+    "p": [
+     0.0,
+     2.8,
+     5.25,
+     7.0
+    ]
+   },
+   {
+    "nom": "Exécution : stabilité et tenue",
+    "pts": 7,
+    "ind": [
+     "Figures instables ou non tenues",
+     "Figures tenues moins de 3 s",
+     "Figures tenues 3 s, placements corrects",
+     "Figures tenues, alignements et tonicité remarquables"
+    ],
+    "p": [
+     0.0,
+     2.8,
+     5.25,
+     7.0
+    ]
+   },
+   {
+    "nom": "Sécurité : parade et montages",
+    "pts": 3,
+    "ind": [
+     "Montages dangereux",
+     "Parade présente mais approximative",
+     "Montages / démontages sécurisés",
+     "Parade active et anticipée par tous"
+    ],
+    "p": [
+     0.0,
+     1.2,
+     2.25,
+     3.0
+    ]
+   },
+   {
+    "nom": "Rôle de juge",
+    "pts": 3,
+    "ind": [
+     "Jugement absent ou fantaisiste",
+     "Repère les figures mais pas les fautes",
+     "Juge avec les critères de la fiche",
+     "Juge et argumente ses notes"
+    ],
+    "p": [
+     0.0,
+     1.2,
+     2.25,
+     3.0
+    ]
+   }
+  ]
+ }
+}

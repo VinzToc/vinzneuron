@@ -1,0 +1,34 @@
+{
+ "app": "creatournoi",
+ "type": "modele",
+ "v": 1,
+ "nom": "Volley-ball 4×4 — élimination directe",
+ "desc": "Tableau à élimination directe pour une fin de cycle ou une rencontre AS, sets en 15 points avec 2 points d'écart, sur 3 terrains.",
+ "cree": "2026-11-30",
+ "cfg": {
+  "gap": true,
+  "refMode": "auto",
+  "selfRun": true,
+  "cpg": 1,
+  "pts": {
+   "w": 3,
+   "d": 1,
+   "l": 0
+  },
+  "sport": "Volley-ball",
+  "mode": "team",
+  "format": "ko",
+  "nGroups": 1,
+  "qual": 1,
+  "courts": 3,
+  "label": "Terrain",
+  "dur": 8,
+  "end": "points",
+  "target": 15,
+  "obs": [
+   "Points en attaque",
+   "Services gagnants",
+   "Fautes"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "app": "creatournoi",
+ "type": "modele",
+ "v": 1,
+ "nom": "Handball — équipes, 2 poules + finales",
+ "desc": "Par équipes sur 2 terrains, matchs de 7 min, arbitre choisi au moment du match. Observation des tirs cadrés, pertes de balle et passes décisives par les élèves.",
+ "cree": "2026-11-30",
+ "cfg": {
+  "gap": true,
+  "refMode": "manual",
+  "selfRun": true,
+  "cpg": 1,
+  "pts": {
+   "w": 3,
+   "d": 1,
+   "l": 0
+  },
+  "sport": "Handball",
+  "mode": "team",
+  "format": "groups",
+  "nGroups": 2,
+  "qual": 2,
+  "courts": 2,
+  "label": "Terrain",
+  "dur": 7,
+  "end": "time",
+  "target": 11,
+  "obs": [
+   "Tirs cadrés",
+   "Buts",
+   "Pertes de balle",
+   "Passes décisives"
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "app": "multiconvert",
+ "type": "modele",
+ "v": 1,
+ "modele": {
+  "v": 1,
+  "maj": 1796036400000,
+  "id": "vz1000note",
+  "nom": "Barème temps au 1000 m → note /20 (filles / garçons)",
+  "desc": "Plus le temps est court, meilleure est la note. Barème progressif, exemple à adapter.",
+  "kind": "bareme",
+  "bareme": {
+   "in": "temps",
+   "dir": "min",
+   "mode": "lin",
+   "sur": 20,
+   "pas": 0.5,
+   "sexe": true,
+   "rows": {
+    "T": [],
+    "G": [
+     [
+      200,
+      20
+     ],
+     [
+      225,
+      17
+     ],
+     [
+      250,
+      14
+     ],
+     [
+      280,
+      11
+     ],
+     [
+      320,
+      8
+     ],
+     [
+      380,
+      4
+     ],
+     [
+      450,
+      1
+     ]
+    ],
+    "F": [
+     [
+      235,
+      20
+     ],
+     [
+      260,
+      17
+     ],
+     [
+      290,
+      14
+     ],
+     [
+      320,
+      11
+     ],
+     [
+      360,
+      8
+     ],
+     [
+      420,
+      4
+     ],
+     [
+      500,
+      1
+     ]
+    ]
+   }
+  }
+ }
+}
