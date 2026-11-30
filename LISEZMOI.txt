@@ -1,14 +1,17 @@
 SITE VinZ'Neuron — mode d'emploi
 ================================
 
-MISE EN LIGNE (vinzneuron.free.fr)
-1. Gardez une copie de l'ancien index.html (ex. renommez-le ancien_index.html).
-2. Envoyez TOUT le contenu de ce dossier à la racine du site par FTP
-   (ftpperso.free.fr) en conservant les sous-dossiers :
+MISE EN LIGNE (https://vinztoc.github.io/vinzneuron/)
+Le site est publié par GitHub Pages depuis le dépôt VinzToc/vinzneuron
+(branche main, dossier racine). Toute modification envoyée sur main
+(« Add file › Upload files » sur GitHub, ou git push) est en ligne en
+une à deux minutes. Gardez l'arborescence :
      index.html                 page d'accueil
      bibliotheque.html          bibliothèque de modèles
      assets/                    styles, logo, images, scripts communs
      bibliotheque/              catalogue + fichiers modèles
+L'ancienne adresse vinzneuron.free.fr n'est plus utilisée : le bandeau
+commun des applis (footer.js) pointe vers la nouvelle adresse.
 
 ACTIVER UN TUTO VIDÉO  →  assets/videos.js
   Collez l'identifiant YouTube (les 11 caractères après « watch?v= ») dans
