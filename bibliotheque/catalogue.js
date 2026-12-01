@@ -17,7 +17,7 @@ window.BIBLIO = {
     compeval: {
       nom: 'CompEval', type: 'Grilles d’évaluation', format: '.json', statut: 'ok',
       url: 'https://vinztoc.github.io/CompEval_EPS/',
-      icon: 'https://vinztoc.github.io/Mes_Apps_EPS/icons/icon-192-CompEval.png',
+      icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-CompEval.png',
       couleur: '#fc8e01,#025198',
       importer: ['Ouvrez CompEval depuis MesAppsEPS Prof.', 'Onglet « 🧩 Mes grilles ».', 'Bouton « 📂 Importer une grille (.json) », puis choisissez le fichier téléchargé.', 'La grille apparaît dans la liste : modifiez-la librement (indicateurs, barème, note sur…).'],
       exporter: 'Onglet « 🧩 Mes grilles » → bouton « ⤓ Exporter » sur la grille (les résultats des élèves ne sont pas exportés).'
@@ -25,7 +25,7 @@ window.BIBLIO = {
     tabatimer: {
       nom: 'TabaTimer', type: 'Séances minutées', format: '.csv', statut: 'ok',
       url: 'https://vinztoc.github.io/TabaTimer/',
-      icon: 'https://vinztoc.github.io/Mes_Apps_EPS/icons/icon-192-tabatimer.png',
+      icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-tabatimer.png',
       couleur: '#b030ff,#6a0fd0',
       importer: ['Ouvrez TabaTimer (portail Prof ou Élève).', 'Bouton « Importer CSV » sous le nom de la séance.', 'Choisissez le fichier téléchargé : la séance est ajoutée à votre liste.', 'Sélectionnez-la puis lancez le minuteur.'],
       exporter: 'Choisissez la séance → bouton « Exporter CSV ». Le fichier se modifie aussi dans un tableur.'
@@ -34,7 +34,7 @@ window.BIBLIO = {
       nom: 'StatPanel', type: 'Panneaux d’observation', format: '.xlsx', statut: 'ok',
       url: 'https://vinztoc.github.io/StatPanel_Prof/',
       urlEleves: 'https://vinztoc.github.io/StatPanel_Eleves/',
-      icon: 'https://vinztoc.github.io/Mes_Apps_EPS/icons/icon-192-StatPanel-Prof.png',
+      icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-StatPanel-Prof.png',
       couleur: '#3d9bff,#0b2257',
       importer: ['Ouvrez StatPanel Prof (ou StatPanel dans MesAppsEPS Élève).', 'Écran « 🎛️ Mes panneaux ».', 'Bouton « 📥 Importer des panneaux », puis choisissez le fichier .xlsx.', 'Astuce : déposez le même fichier sur l’ENT, vos élèves l’importent dans leur StatPanel.'],
       exporter: '« 🎛️ Mes panneaux » → « 📤 Partager mes panneaux aux élèves (.xlsx) ».'
@@ -42,7 +42,7 @@ window.BIBLIO = {
     creatournoi: {
       nom: 'CreaTournoi', type: 'Formules de tournoi', format: '.json', statut: 'ok',
       url: 'https://vinztoc.github.io/CreaTournoi/',
-      icon: 'https://vinztoc.github.io/Mes_Apps_EPS/icons/icon-192-CreaTournoi.png',
+      icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-CreaTournoi.png',
       couleur: '#ffcc1a,#1e4fe0',
       importer: ['Ouvrez CreaTournoi depuis MesAppsEPS Prof.', 'Écran d’accueil : bouton « Importer (tournois ou modèle) ».', 'Choisissez le fichier .creatournoi.json : il rejoint « Mes modèles ».', '« Utiliser » ouvre un nouveau tournoi pré-réglé : ajoutez vos élèves ou importez une classe du portail.'],
       exporter: 'Sur la carte d’un tournoi : bouton « Modèle » → « Enregistrer et télécharger ». Seuls les réglages sont gardés, sans élèves ni scores.'
@@ -50,14 +50,14 @@ window.BIBLIO = {
     multiconvert: {
       nom: 'MultiConvert', type: 'Conversions & barèmes', format: '.json', statut: 'ok',
       url: 'https://vinztoc.github.io/MultiConvert/',
-      icon: 'https://vinztoc.github.io/Mes_Apps_EPS/icons/icon-192-MultiConvert.png',
+      icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-MultiConvert.png',
       couleur: '#ffcc1a,#3d8bff',
       importer: ['Ouvrez MultiConvert depuis MesAppsEPS Prof.', 'Onglet des modèles : bouton « Importer (.json) ».', 'Le modèle apparaît dans la liste : essayez-le dans l’onglet « Tester ».', 'Dans SuiviProf (même navigateur), ajoutez une colonne « 🔁 Conversion MultiConvert » et choisissez ce modèle.'],
       exporter: 'Sur la carte du modèle : bouton « ⬇ .json ».'
     },
-    chronomulti: { nom: 'ChronoMulti', type: 'Réglages de chronos', statut: 'bientot', url: 'https://vinztoc.github.io/ChronoMulti/', icon: 'https://vinztoc.github.io/Mes_Apps_EPS/icons/icon-192-chronomulti.png', note: 'Export de configurations en préparation.' },
-    lancers:     { nom: 'LancerPerf', type: 'Barèmes de lancers', statut: 'bientot', url: 'https://vinztoc.github.io/Lancers_EPS/', icon: 'https://vinztoc.github.io/Mes_Apps_EPS/icons/icon-192%20-LancerProj-Prof.png', note: 'Partage des barèmes personnalisés en préparation.' },
-    grouprun:    { nom: 'GroupRun', type: 'Projets de course', statut: 'bientot', url: 'https://vinztoc.github.io/GroupRun_Prof/', icon: 'https://vinztoc.github.io/Mes_Apps_EPS/icons/icon-192-GroupRun-Prof.png', note: 'Partage des projets (piste, plots, séries) en préparation.' }
+    chronomulti: { nom: 'ChronoMulti', type: 'Réglages de chronos', statut: 'bientot', url: 'https://vinztoc.github.io/ChronoMulti/', icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-chronomulti.png', note: 'Export de configurations en préparation.' },
+    lancers:     { nom: 'LancerPerf', type: 'Barèmes de lancers', statut: 'bientot', url: 'https://vinztoc.github.io/Lancers_EPS/', icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192%20-LancerProj-Prof.png', note: 'Partage des barèmes personnalisés en préparation.' },
+    grouprun:    { nom: 'GroupRun', type: 'Projets de course', statut: 'bientot', url: 'https://vinztoc.github.io/GroupRun_Prof/', icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-GroupRun-Prof.png', note: 'Partage des projets (piste, plots, séries) en préparation.' }
   },
 
   /* niveaux proposés dans les filtres et l'espace auteur */
