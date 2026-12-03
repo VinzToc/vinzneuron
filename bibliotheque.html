@@ -385,6 +385,21 @@
       return head + `<div class="pv-info"><span>Barème de notation</span><span>${esc(IN[t][0])} → note /${sur}</span><span>${b.mode === 'lin' ? 'Progressif' : 'Par paliers'}</span><span>${b.dir === 'min' ? 'Plus petit = mieux' : 'Plus grand = mieux'}</span>${b.sexe ? '<span>Filles / garçons</span>' : ''}<span>Arrondi ${String(b.pas).replace('.', ',')}</span></div>
         <div class="mcgrid"><div>${svg}<div class="leg">${K.map(([, n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div></div><div>${rows}</div></div>`;
     },
+    stepeps(o) {
+      const OBJ = { 1: 'Puissance', 2: 'Cardio-vasculaire', 3: 'Mémorisation motrice' }, NIV = { 1: '#16a34a', 2: '#2563eb', 3: '#e0a800', 4: '#dc2626' };
+      const NOMN = { 1: 'Pas de base', 2: 'Variante', 3: 'Variante en tournant', 4: 'Variante haute intensité' };
+      const S = o.seances || [], B = o.blocs || [], E = o.enchainements || [];
+      const seq = s => { let t = (s.e || 0) + (s.rc || 0); const rp = s.rp || 1; t += s.n * rp * s.w + s.n * (rp - 1) * (s.r || 0) + (s.n - 1) * (s.R || s.r || 0); return t; };
+      const bloc = (L, titre) => { const d = L.detail || [], tot = d.reduce((a, x) => a + (+x.t || 0), 0);
+        return `<div class="serie"><h4>${esc(titre)} <small>${tot} temps</small></h4><div class="bar">${d.map(x => `<div style="flex:${+x.t || 4};background:${NIV[x.niv] || '#8a7fa8'}" title="${esc(x.nom)} – ${x.t} temps">${esc(x.nom)}<br>${x.t} t</div>`).join('')}</div></div>`; };
+      const seances = S.map(s => `<div class="facts2" style="margin-bottom:.8rem">${[['Séance', s.t], ['Objectif', OBJ[s.o]], ['Intensité visée', s.i ? s.i + ' %' : ''], ['Séries', `${s.n}${(s.rp || 1) > 1 ? ' × ' + s.rp + ' répétitions' : ''} · travail ${dur(s.w)}`],
+        ['Récupération', [(s.rp || 1) > 1 && s.r ? dur(s.r) + ' entre répétitions' : '', s.n > 1 && (s.R || s.r) ? dur(s.R || s.r) + ' entre séries' : ''].filter(Boolean).join(' · ') || '—'],
+        ['Échauffement / retour au calme', [s.e ? dur(s.e) : '—', s.rc ? dur(s.rc) : '—'].join(' / ')], ['Durée totale', dur(seq(s))], ...(s.ench ? [['Enchaînement joint', s.ench.nom]] : []), ...(s.c ? [['Consignes', s.c]] : [])]
+        .filter(([, v]) => v).map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}</div>`).join('');
+      return `${o.desc ? `<p style="margin-bottom:1rem;color:var(--ink3)">${esc(o.desc)}</p>` : ''}<div class="pv-info">${S.length ? `<span>${S.length} séance${S.length > 1 ? 's' : ''}</span>` : ''}${B.length ? `<span>${B.length} bloc${B.length > 1 ? 's' : ''}</span>` : ''}${E.length ? `<span>${E.length} enchaînement${E.length > 1 ? 's' : ''}</span>` : ''}<span>Blocs de 32 temps</span></div>
+        ${seances}${B.map(x => bloc({ detail: x.detail }, x.nom || 'Bloc')).join('')}${E.map(e => `<h4 style="margin:.8rem 0 .4rem">🎵 ${esc(e.nom)}</h4>` + e.blocs.map((x, i) => bloc(x, 'Bloc ' + (i + 1))).join('')).join('')}
+        ${B.length || E.length ? `<div class="obs" style="margin-top:.6rem">${Object.entries(NOMN).map(([k, n]) => `<span><i style="display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:${NIV[k]};vertical-align:-1px;margin-right:.3rem"></i>${n}</span>`).join('')}</div>` : ''}`;
+    },
     statpanel(_, m) {
       const p = m.apercu; if (!p) return '<p class="warn">Aperçu non disponible pour ce panneau.</p>';
       return `<div class="pv-info"><span>${p.boutons.length} boutons</span><span>${p.zones.length} zone${p.zones.length > 1 ? 's' : ''}</span></div>` +
@@ -401,8 +416,10 @@
     const tail = `${a.note ? `<p class="warn" style="margin-top:1rem">ℹ️ ${esc(a.note)}</p>` : ''}
       <div class="imp"><h4>📂 Importer ce modèle dans ${esc(a.nom)}</h4><ol>${steps}</ol></div>
       <div class="mfoot"><a class="btn btn-o" href="${esc(ROOT + m.fichier)}" download="${esc(fileName(m.fichier))}">⬇ Télécharger le modèle</a>
-      <a class="btn btn-ink" href="${esc(a.url)}" target="_blank" rel="noopener">Ouvrir ${esc(a.nom)} ↗</a>
-      ${a.urlEleves ? `<a class="btn btn-eleve" href="${esc(a.urlEleves)}" target="_blank" rel="noopener">Version élèves ↗</a>` : ''}</div>`;
+      ${a.importLien ? `<a class="btn btn-ink" href="${esc(a.url + '#modele=' + encodeURIComponent(new URL(ROOT + m.fichier, location.href).href))}" target="_blank" rel="noopener">📥 Importer dans ${esc(a.nomProf || a.nom)}</a>
+        ${a.urlEleves ? `<a class="btn btn-eleve" href="${esc(a.urlEleves + '#modele=' + encodeURIComponent(new URL(ROOT + m.fichier, location.href).href))}" target="_blank" rel="noopener">📥 Importer dans ${esc(a.nomEleves || 'la version élèves')}</a>` : ''}`
+      : `<a class="btn btn-ink" href="${esc(a.url)}" target="_blank" rel="noopener">Ouvrir ${esc(a.nom)} ↗</a>
+      ${a.urlEleves ? `<a class="btn btn-eleve" href="${esc(a.urlEleves)}" target="_blank" rel="noopener">Version élèves ↗</a>` : ''}`}</div>`;
     body.innerHTML = '<p class="warn">Chargement de l\'aperçu…</p>' + tail;
     dlg.showModal();
     let pv = '';
@@ -442,6 +459,9 @@
       else if (app === 'tabatimer') { const t = await f.text(); if (!/seance;n_serie;nom_serie/.test(t.replace(/^﻿/, '').split(/\r?\n/)[0])) throw 'entête'; const r = csvRows(t); fcheck = `✅ Séance TabaTimer valide : ${r.length} blocs.`; if (!$('#aTitre').value && r[0]) $('#aTitre').value = r[0][0]; }
       else if (app === 'creatournoi') { const d = JSON.parse(await f.text()); if (d.type !== 'modele' || !d.cfg) throw 'modele'; if (d.cfg.players || d.players) throw 'eleves'; fcheck = `✅ Modèle CreaTournoi valide : ${d.cfg.sport || ''}, ${d.cfg.courts || '?'} terrain(s), sans élèves.`; if (!$('#aTitre').value) $('#aTitre').value = d.nom || ''; if (!$('#aAct').value) $('#aAct').value = d.cfg.sport || ''; if (!$('#aDesc').value) $('#aDesc').value = d.desc || ''; }
       else if (app === 'multiconvert') { const d = JSON.parse(await f.text()); const m = d.modele; if (d.app !== 'multiconvert' || d.type !== 'modele' || !m) throw 'modele'; fcheck = `✅ Modèle MultiConvert valide : ${m.kind === 'bareme' ? 'barème de notation' : 'conversion'}.`; if (!$('#aTitre').value) $('#aTitre').value = m.nom || ''; if (!$('#aDesc').value) $('#aDesc').value = m.desc || ''; }
+      else if (app === 'stepeps') { const d = JSON.parse(await f.text()); if (d.app !== 'stepeps' || d.type !== 'modele') throw 'modele'; if (/"(eleve|prenom|classe|cl|rows|list)"\s*:/.test(JSON.stringify(d))) throw 'eleves';
+        const n = (x, s) => x ? `${x} ${s}${x > 1 ? 's' : ''}` : ''; fcheck = `✅ Modèle StepEPS valide : ${[n((d.seances || []).length, 'séance'), n((d.blocs || []).length, 'bloc'), n((d.enchainements || []).length, 'enchaînement')].filter(Boolean).join(', ')}, sans données d'élèves.`;
+        const bi = d.biblio || {}; if (!$('#aTitre').value) $('#aTitre').value = bi.titre || d.nom || ''; if (!$('#aAct').value) $('#aAct').value = bi.activite || 'Step'; if (!$('#aDesc').value) $('#aDesc').value = bi.desc || d.desc || ''; if (!$('#aAut').value) $('#aAut').value = bi.auteur || ''; if (bi.niveau) $('#aNiv').value = bi.niveau; }
       else if (app === 'statpanel') { const b = new Uint8Array(await f.arrayBuffer()); if (b[0] !== 0x50 || b[1] !== 0x4b) throw 'xlsx'; fcheck = '✅ Fichier .xlsx reçu (vérifiez qu\'il contient la feuille StatPanel_Config).'; }
       else fcheck = 'ℹ️ Fichier reçu.';
     } catch (e) { fcheck = '⚠️ Ce fichier ne ressemble pas à un export ' + (APPS[app]?.nom || '') + ' : vérifiez-le avant publication.'; }

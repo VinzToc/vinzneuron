@@ -25,6 +25,14 @@ AJOUTER UN MODÈLE  →  bibliotheque/catalogue.js
   3. Déposez le fichier dans bibliotheque/modeles/<appli>/.
   Rappel : aucun nom d'élève dans un fichier publié.
 
+MODÈLES STEPEPS (StepEPS Prof / StepCarnet)
+  Les enseignants envoient leurs propositions depuis l'appli (bouton
+  « Partager… » → « Proposer à la bibliothèque ») : le fichier .json
+  contient déjà titre, niveau, présentation et auteur, que l'Espace auteur
+  reprend automatiquement. Déposez-le dans bibliotheque/modeles/stepeps/.
+  Les boutons « 📥 Importer dans StepEPS Prof / StepCarnet » de l'aperçu
+  ouvrent l'appli qui télécharge et importe le modèle toute seule.
+
 OUVRIR UNE NOUVELLE APPLI À LA BIBLIOTHÈQUE
   Dans catalogue.js, rubrique « applis » : passez statut à 'ok' et
   renseignez format, importer (étapes) et exporter.
