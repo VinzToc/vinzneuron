@@ -19,10 +19,10 @@ ACTIVER UN TUTO VIDÉO  →  assets/videos.js
   un badge « ▶ Tuto » apparaît alors sur sa carte.
 
 AJOUTER UN MODÈLE  →  bibliotheque/catalogue.js
-  1. Ouvrez bibliotheque.html, en bas : « Espace auteur ». Choisissez le
-     fichier : il est vérifié et la fiche à copier est générée.
-  2. Collez la fiche dans la liste « modeles » de catalogue.js.
-  3. Déposez le fichier dans bibliotheque/modeles/<appli>/.
+  Le plus simple : déposez-le vous-même via « Proposer un modèle » sur
+  bibliotheque.html, puis ajoutez l'étiquette « publier » au ticket créé
+  (voir ci-dessous). À la main : déposez le fichier dans
+  bibliotheque/modeles/<appli>/ et ajoutez une fiche dans « modeles ».
   Rappel : aucun nom d'élève dans un fichier publié.
 
 PUBLICATION SUR VALIDATION (sans toucher aux fichiers)
@@ -67,8 +67,8 @@ PUBLICATION SUR VALIDATION (sans toucher aux fichiers)
 MODÈLES STEPEPS (StepEPS Prof / StepCarnet)
   Les enseignants envoient leurs propositions depuis l'appli (bouton
   « Partager… » → « Proposer à la bibliothèque ») : le fichier .json
-  contient déjà titre, niveau, présentation et auteur, que l'Espace auteur
-  reprend automatiquement. Déposez-le dans bibliotheque/modeles/stepeps/.
+  contient déjà titre, niveau, présentation et auteur, repris automatiquement
+  à la publication.
   Les boutons « 📥 Importer dans StepEPS Prof / StepCarnet » de l'aperçu
   ouvrent l'appli qui télécharge et importe le modèle toute seule.
 

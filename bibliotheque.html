@@ -95,9 +95,6 @@
   .psteps > div{display:flex;gap:1rem;background:#fff;border:1.5px solid var(--sand);border-radius:var(--r-sm);padding:1rem}
   .psteps b{font-family:var(--display);font-size:1.5rem;color:var(--o2);line-height:1}
   .psteps span{font-size:.88rem;color:var(--ink3)}
-  /* espace auteur */
-  details.author{margin-top:3rem;background:#fff;border:1.5px dashed var(--sand2);border-radius:24px;padding:1.2rem 1.5rem}
-  details.author summary{cursor:pointer;font-weight:700;color:var(--ink2)}
   .form{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.2rem}
   .form label{display:grid;gap:.3rem;font-size:.8rem;font-weight:700;color:var(--ink3)}
   .form input,.form select,.form textarea{font:inherit;font-size:.9rem;padding:.6rem .8rem;border-radius:12px;border:1.5px solid var(--sand2);background:var(--cream);color:var(--ink)}
@@ -217,24 +214,6 @@
       <div class="acts"><button class="btn btn-o" id="pGo">Envoyer ma proposition</button><a id="mailto" href="mailto:vinzneuron@gmail.com" style="font-size:.88rem">ou l'envoyer par e-mail</a></div>
       <p class="pmsg" id="pMsg" role="status" aria-live="polite"></p>
     </form>
-
-    <!-- Outil de l'administrateur du site : prépare la fiche à coller dans bibliotheque/catalogue.js -->
-    <details class="author">
-      <summary>🛠️ Espace auteur — ajouter un modèle au catalogue</summary>
-      <p class="chk" style="color:var(--ink3)">Choisissez le fichier reçu : il est vérifié ici, dans votre navigateur (rien n'est envoyé). Copiez ensuite la fiche générée dans <code>bibliotheque/catalogue.js</code> et déposez le fichier dans le dossier indiqué.</p>
-      <div class="form">
-        <label>Appli<select id="aApp"></select></label>
-        <label>Fichier du modèle<input type="file" id="aFile"></label>
-        <label>Titre<input id="aTitre" placeholder="Badminton – AFL1 cycle 4"></label>
-        <label>Activité<input id="aAct" placeholder="Badminton"></label>
-        <label>Niveau<select id="aNiv"></select></label>
-        <label>Auteur<input id="aAut" placeholder="Prénom N."></label>
-        <label class="full">Présentation (1 à 2 phrases)<textarea id="aDesc" rows="2"></textarea></label>
-      </div>
-      <p class="chk" id="aChk"></p>
-      <pre class="out" id="aOut">// La fiche apparaîtra ici.</pre>
-      <button class="btn btn-ink btn-sm" id="aCopy" style="margin-top:.6rem">📋 Copier la fiche</button>
-    </details>
   </div>
 </section>
 </main>
@@ -497,38 +476,6 @@
   const mailtoProp = d => 'mailto:vinzneuron@gmail.com?subject=' + encodeURIComponent('Bibliothèque VinZ\'Neuron – proposition : ' + d.fiche.titre) + '&body=' + encodeURIComponent(
     `Bonjour,\n\nJe propose le modèle joint (${d.fichier.nom}) pour la bibliothèque.\n\nAppli : ${APPS[d.app]?.nom || d.app}\nTitre : ${d.fiche.titre}\nActivité : ${d.fiche.activite}\nNiveau : ${d.fiche.niveau}\nPrésentation : ${d.fiche.desc}\nNom à afficher : ${d.fiche.auteur}\n\n☑ Aucune donnée d'élève, réutilisation libre acceptée.\n\nMerci !`);
 
-  /* ── espace auteur : vérifie le fichier et prépare la fiche du catalogue ── */
-  const okApps = Object.entries(APPS).filter(([, a]) => a.statut === 'ok' || a.format);
-  $('#aApp').innerHTML = okApps.map(([id, a]) => `<option value="${id}">${esc(a.nom)} (${esc(a.format || '?')})</option>`).join('');
-  $('#aNiv').innerHTML = (B.niveaux || []).map(n => `<option>${esc(n)}</option>`).join('');
-  let fname = '', fcheck = '';
-  async function check(f) {
-    const app = $('#aApp').value; fname = f.name; fcheck = '';
-    try {
-      if (app === 'compeval') { const o = JSON.parse(await f.text()); const g = o.grille || o; if (!Array.isArray(g.items) || !Array.isArray(g.niveaux)) throw 'structure'; fcheck = `✅ Grille CompEval valide : ${g.items.length} compétences × ${g.niveaux.length} niveaux.`; if (!$('#aTitre').value) $('#aTitre').value = g.nom || ''; if (!$('#aAct').value) $('#aAct').value = g.activite || ''; }
-      else if (app === 'tabatimer') { const t = await f.text(); if (!/seance;n_serie;nom_serie/.test(t.replace(/^﻿/, '').split(/\r?\n/)[0])) throw 'entête'; const r = csvRows(t); fcheck = `✅ Séance TabaTimer valide : ${r.length} blocs.`; if (!$('#aTitre').value && r[0]) $('#aTitre').value = r[0][0]; }
-      else if (app === 'creatournoi') { const d = JSON.parse(await f.text()); if (d.type !== 'modele' || !d.cfg) throw 'modele'; if (d.cfg.players || d.players) throw 'eleves'; fcheck = `✅ Modèle CreaTournoi valide : ${d.cfg.sport || ''}, ${d.cfg.courts || '?'} terrain(s), sans élèves.`; if (!$('#aTitre').value) $('#aTitre').value = d.nom || ''; if (!$('#aAct').value) $('#aAct').value = d.cfg.sport || ''; if (!$('#aDesc').value) $('#aDesc').value = d.desc || ''; }
-      else if (app === 'multiconvert') { const d = JSON.parse(await f.text()); const m = d.modele; if (d.app !== 'multiconvert' || d.type !== 'modele' || !m) throw 'modele'; fcheck = `✅ Modèle MultiConvert valide : ${m.kind === 'bareme' ? 'barème de notation' : 'conversion'}.`; if (!$('#aTitre').value) $('#aTitre').value = m.nom || ''; if (!$('#aDesc').value) $('#aDesc').value = m.desc || ''; }
-      else if (app === 'stepeps') { const d = JSON.parse(await f.text()); if (d.app !== 'stepeps' || d.type !== 'modele') throw 'modele'; if (/"(eleve|prenom|classe|cl|rows|list)"\s*:/.test(JSON.stringify(d))) throw 'eleves';
-        const n = (x, s) => x ? `${x} ${s}${x > 1 ? 's' : ''}` : ''; fcheck = `✅ Modèle StepEPS valide : ${[n((d.seances || []).length, 'séance'), n((d.blocs || []).length, 'bloc'), n((d.enchainements || []).length, 'enchaînement')].filter(Boolean).join(', ')}, sans données d'élèves.`;
-        const bi = d.biblio || {}; if (!$('#aTitre').value) $('#aTitre').value = bi.titre || d.nom || ''; if (!$('#aAct').value) $('#aAct').value = bi.activite || 'Step'; if (!$('#aDesc').value) $('#aDesc').value = bi.desc || d.desc || ''; if (!$('#aAut').value) $('#aAut').value = bi.auteur || ''; if (bi.niveau) $('#aNiv').value = bi.niveau; }
-      else if (app === 'statpanel') { const b = new Uint8Array(await f.arrayBuffer()); if (b[0] !== 0x50 || b[1] !== 0x4b) throw 'xlsx'; fcheck = '✅ Fichier .xlsx reçu (vérifiez qu\'il contient la feuille StatPanel_Config).'; }
-      else fcheck = 'ℹ️ Fichier reçu.';
-    } catch (e) { fcheck = '⚠️ Ce fichier ne ressemble pas à un export ' + (APPS[app]?.nom || '') + ' : vérifiez-le avant publication.'; }
-    out();
-  }
-  const today = () => new Date().toISOString().slice(0, 10);
-  function out() {
-    const app = $('#aApp').value, f = fname || 'mon_fichier' + (APPS[app]?.format || '');
-    const s = v => JSON.stringify(String(v || '').trim()).replace(/^"|"$/g, '').replace(/'/g, "\\'");
-    $('#aChk').textContent = fcheck ? fcheck + `  →  déposez-le dans : bibliotheque/modeles/${app}/${f}` : '';
-    $('#aOut').textContent = `    { app: '${app}', titre: '${s($('#aTitre').value)}', fichier: 'modeles/${app}/${s(f)}',\n      activite: '${s($('#aAct').value)}', niveau: '${s($('#aNiv').value)}', auteur: '${s($('#aAut').value)}', date: '${today()}',\n      desc: '${s($('#aDesc').value)}' },`;
-  }
-  $('#aFile').onchange = e => e.target.files[0] && check(e.target.files[0]);
-  ['#aApp', '#aTitre', '#aAct', '#aNiv', '#aAut', '#aDesc'].forEach(id => $(id).addEventListener('input', out));
-  $('#aApp').addEventListener('change', () => { const f = $('#aFile').files[0]; f ? check(f) : out(); });
-  $('#aCopy').onclick = () => navigator.clipboard.writeText($('#aOut').textContent).then(() => { $('#aCopy').textContent = '✔ Copié'; setTimeout(() => $('#aCopy').textContent = '📋 Copier la fiche', 1500); });
-  out();
   if (location.hash === '#proposer') setTimeout(() => $('#proposer').scrollIntoView(), 50);
 })();
 </script>

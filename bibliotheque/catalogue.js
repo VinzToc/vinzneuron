@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════
    catalogue.js — BIBLIOTHÈQUE DE MODÈLES VinZ'Neuron
    ───────────────────────────────────────────────────────────────
-   AJOUTER UN MODÈLE (le plus simple : utilisez « Espace auteur » en bas
-   de la page bibliotheque.html, qui fabrique la fiche à coller ici) :
+   AJOUTER UN MODÈLE (le plus simple : « Proposer un modèle » sur
+   bibliotheque.html puis étiquette « publier » sur le ticket) :
    1. Déposez le fichier exporté depuis l'appli dans
       bibliotheque/modeles/<appli>/   (ex. modeles/compeval/ma_grille.json)
    2. Ajoutez une fiche dans la liste « modeles » ci-dessous.
@@ -69,7 +69,7 @@ window.BIBLIO = {
     grouprun:    { nom: 'GroupRun', type: 'Projets de course', statut: 'bientot', url: 'https://vinztoc.github.io/GroupRun_Prof/', icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-GroupRun-Prof.png', note: 'Partage des projets (piste, plots, séries) en préparation.' }
   },
 
-  /* niveaux proposés dans les filtres et l'espace auteur */
+  /* niveaux proposés dans les filtres */
   niveaux: ['Cycle 3', 'Cycle 4', 'Lycée GT', 'Lycée Pro', 'Tous niveaux', 'AS-UNSS'],
 
   modeles: [
