@@ -83,6 +83,10 @@ window.BIBLIO = {
       activite: 'Acrosport', niveau: 'Cycle 4', auteur: "VinZ'Neuron", date: '2026-11-30',
       desc: 'Composition, exécution, sécurité (parade) et rôle de juge, avec indicateurs pour chaque niveau.' },
 
+    { app: 'stepeps', titre: 'Step – Mémorisation 3 × 7′', fichier: 'modeles/stepeps/StepEPS_Memorisation_3x7.json',
+      activite: 'Step', niveau: 'Tous niveaux', auteur: "VinZ'Neuron", date: '2026-12-04',
+      desc: '3 séries de 7 min à 70 % pour mémoriser les blocs en gardant une FC moyenne au-dessus de 120 bpm, avec une minute de pouls après chaque série.' },
+
     { app: 'tabatimer', titre: 'Tabata classique – 2 blocs', fichier: 'modeles/tabatimer/TabaTimer_Tabata_classique.csv',
       activite: 'Renforcement', niveau: 'Tous niveaux', auteur: "VinZ'Neuron", date: '2026-11-30',
       desc: '2 × 8 rounds de 20 s / 10 s séparés d’une récupération active, puis retour au calme.' },

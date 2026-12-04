@@ -1,0 +1,31 @@
+{
+ "app": "stepeps",
+ "type": "modele",
+ "v": 1,
+ "nom": "Mémorisation 3 × 7'",
+ "desc": "Après chaque période de travail, le chrono intègre automatiquement une minute de pouls : 15 s pour se préparer, 30 s de prise de pouls, 15 s pour noter sa FC. L'objectif de cet entraînement est de mémoriser les blocs tout en maintenant une FC moyenne supérieure à 120 bpm.",
+ "seances": [
+  {
+   "k": "S",
+   "v": 1,
+   "t": "Mémorisation 3 × 7'",
+   "o": 3,
+   "i": 70,
+   "n": 3,
+   "rp": 1,
+   "w": 420,
+   "R": 150,
+   "e": 420,
+   "c": "Après chaque période de travail, le chrono intègre automatiquement une minute de pouls : 15 s pour se préparer, 30 s de prise de pouls, 15 s pour noter sa FC. L'objectif de cet entraînement est de mémoriser les blocs tout en maintenant une FC moyenne supérieure à 120 bpm."
+  }
+ ],
+ "blocs": [],
+ "enchainements": [],
+ "biblio": {
+  "titre": "Step – Mémorisation 3 × 7'",
+  "activite": "Step",
+  "niveau": "Tous niveaux",
+  "auteur": "VinZ'Neuron",
+  "desc": "3 séries de 7 min à 70 % pour mémoriser les blocs en gardant une FC moyenne au-dessus de 120 bpm, minute de pouls après chaque série."
+ }
+}
