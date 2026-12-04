@@ -64,8 +64,6 @@ window.BIBLIO = {
       importer: ['Le plus simple : bouton « 📥 Importer dans StepEPS Prof » ci-dessous (ou « dans StepCarnet » sur le téléphone d’un élève).', 'Ou téléchargez le fichier, puis dans StepEPS Prof : onglet « Séances » → « 📂 Importer un modèle » (ou onglet « Enchaînements » → « Importer un modèle »).', 'Les séances rejoignent vos séances imposées, les blocs et enchaînements votre outil d’enchaînement : modifiez-les librement.', 'Projetez le QR code de la séance : les élèves la reçoivent avec son enchaînement dans StepCarnet.'],
       exporter: 'Séance imposée, bloc ou enchaînement → bouton « Partager… » → « Télécharger » ou « 📚 Proposer à la bibliothèque » (aucune donnée d’élève n’est exportée).'
     },
-    chronomulti: { nom: 'ChronoMulti', type: 'Réglages de chronos', statut: 'bientot', url: 'https://vinztoc.github.io/ChronoMulti/', icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-chronomulti.png', note: 'Export de configurations en préparation.' },
-    lancers:     { nom: 'LancerPerf', type: 'Barèmes de lancers', statut: 'bientot', url: 'https://vinztoc.github.io/Lancers_EPS/', icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192%20-LancerProj-Prof.png', note: 'Partage des barèmes personnalisés en préparation.' },
     grouprun:    { nom: 'GroupRun', type: 'Projets de course', statut: 'bientot', url: 'https://vinztoc.github.io/GroupRun_Prof/', icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-GroupRun-Prof.png', note: 'Partage des projets (piste, plots, séries) en préparation.' }
   },
 
