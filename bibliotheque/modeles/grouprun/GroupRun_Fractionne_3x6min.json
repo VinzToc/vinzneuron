@@ -1,0 +1,35 @@
+{
+ "app": "grouprun",
+ "type": "modele",
+ "v": 1,
+ "nom": "Fractionné 3 × 6 min avec récupération",
+ "desc": "",
+ "projet": {
+  "piste": 200,
+  "plot": 20,
+  "tol": 5,
+  "depart": "commun",
+  "temps": "commun",
+  "duree": 360,
+  "arret": "commun",
+  "format": "series",
+  "series": 3,
+  "recup": 120,
+  "vit": true,
+  "groupes": [
+   {
+    "nom": "Allure 1",
+    "couleur": "#2f9bff",
+    "vitesse": 10,
+    "duree": 0
+   },
+   {
+    "nom": "Allure 2",
+    "couleur": "#ff8a1f",
+    "vitesse": 12,
+    "duree": 0
+   }
+  ],
+  "nom": "Fractionné 3 × 6 min avec récupération"
+ }
+}

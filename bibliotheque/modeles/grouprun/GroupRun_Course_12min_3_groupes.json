@@ -1,0 +1,41 @@
+{
+ "app": "grouprun",
+ "type": "modele",
+ "v": 1,
+ "nom": "Course en durée 12 min – 3 groupes de vitesse",
+ "desc": "",
+ "projet": {
+  "piste": 200,
+  "plot": 20,
+  "tol": 5,
+  "depart": "commun",
+  "temps": "commun",
+  "duree": 720,
+  "arret": "commun",
+  "format": "unique",
+  "series": 3,
+  "recup": 120,
+  "vit": true,
+  "groupes": [
+   {
+    "nom": "Groupe 1",
+    "couleur": "#2f9bff",
+    "vitesse": 9,
+    "duree": 0
+   },
+   {
+    "nom": "Groupe 2",
+    "couleur": "#ff8a1f",
+    "vitesse": 11,
+    "duree": 0
+   },
+   {
+    "nom": "Groupe 3",
+    "couleur": "#3ddc84",
+    "vitesse": 13,
+    "duree": 0
+   }
+  ],
+  "nom": "Course en durée 12 min – 3 groupes de vitesse"
+ }
+}

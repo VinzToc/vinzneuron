@@ -64,13 +64,27 @@ window.BIBLIO = {
       importer: ['Le plus simple : bouton « 📥 Importer dans StepEPS Prof » ci-dessous (ou « dans StepCarnet » sur le téléphone d’un élève).', 'Ou téléchargez le fichier, puis dans StepEPS Prof : onglet « Séances » → « 📂 Importer un modèle » (ou onglet « Enchaînements » → « Importer un modèle »).', 'Les séances rejoignent vos séances imposées, les blocs et enchaînements votre outil d’enchaînement : modifiez-les librement.', 'Projetez le QR code de la séance : les élèves la reçoivent avec son enchaînement dans StepCarnet.'],
       exporter: 'Séance imposée, bloc ou enchaînement → bouton « Partager… » → « Télécharger » ou « 📚 Proposer à la bibliothèque » (aucune donnée d’élève n’est exportée).'
     },
-    grouprun:    { nom: 'GroupRun', type: 'Projets de course', statut: 'bientot', url: 'https://vinztoc.github.io/GroupRun_Prof/', icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-GroupRun-Prof.png', note: 'Partage des projets (piste, plots, séries) en préparation.' }
+    grouprun: {
+      nom: 'GroupRun', type: 'Projets de course', format: '.json', statut: 'ok', importLien: true,
+      url: 'https://vinztoc.github.io/GroupRun_Prof/',
+      icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-GroupRun-Prof.png',
+      couleur: '#2f9bff,#0b2257',
+      importer: ['Le plus simple : bouton « 📥 Importer dans GroupRun » ci-dessous.', 'Sinon, dans GroupRun Prof (onglet Préparer), zone « Séance » : bouton « 📂 Importer » puis le fichier .json.', 'Le projet s’ajoute à vos séances : réglez la date, répartissez vos élèves dans les groupes et lancez la course.'],
+      exporter: 'Zone « Séance » → bouton « 📤 Partager » (télécharger, envoyer ou proposer à la bibliothèque). Seuls les réglages sont gardés, pas les élèves.'
+    }
   },
 
   /* niveaux proposés dans les filtres */
   niveaux: ['Cycle 3', 'Cycle 4', 'Lycée GT', 'Lycée Pro', 'Tous niveaux', 'AS-UNSS'],
 
   modeles: [
+    { app: 'grouprun', titre: 'Course en durée 12 min – 3 groupes de vitesse', fichier: 'modeles/grouprun/GroupRun_Course_12min_3_groupes.json',
+      activite: 'Demi-fond', niveau: 'Cycle 4', auteur: "VinZ'Neuron", date: '2026-12-04',
+      desc: 'Piste de 200 m avec plots tous les 20 m, départ commun, 12 min, trois groupes avec un objectif de vitesse (9, 11 et 13 km/h).' },
+    { app: 'grouprun', titre: 'Fractionné 3 × 6 min avec récupération', fichier: 'modeles/grouprun/GroupRun_Fractionne_3x6min.json',
+      activite: 'Demi-fond', niveau: 'Lycée GT', auteur: "VinZ'Neuron", date: '2026-12-04',
+      desc: '3 séries de 6 min séparées de 2 min de récupération, deux groupes d’allure (10 et 12 km/h), arrêt commun.' },
+
     { app: 'stepeps', titre: "Cardio 1", fichier: 'modeles/stepeps/Cardio_1.json',
       activite: "Step", niveau: "Lycée Pro", auteur: "VinZ'NeuroN", date: '2026-12-04',
       desc: "Exagérer les mouvements, regard droit devant, bras fléchis mains remontées vers le buste. Tout arrêt de plus de 15s est pénalisant pour la FC" },

@@ -341,6 +341,13 @@
         <div class="bar">${(x.blocks || []).map(b => `<div style="flex:${Math.max(+b.d || 0, 8)};background:${esc(/^#[0-9a-f]{6}$/i.test(b.color) ? b.color : '#64748b')}" title="${esc(b.label)} – ${dur(+b.d || 0)}">${esc(b.label)}<br>${dur(+b.d || 0)}</div>`).join('')}</div></div>`; }).join('');
       return `<div class="pv-info"><span>${esc(w.name || o.nom || '')}</span><span>${w.series.length} séries</span><span>Durée totale ≈ ${dur(total)}</span></div>${html}`;
     },
+    grouprun(o) {
+      const q = o.projet || {}, T = { commun: 'Temps commun', individuel: 'Temps par groupe', libre: 'Temps libre' }, F = q.format === 'series' ? `${q.series} séries · récup ${dur(+q.recup || 0)}` : 'Course unique';
+      const f = [['Piste', `${q.piste} m${+q.plot ? ' · plot tous les ' + q.plot + ' m' : ''}`], ['Départs', q.depart === 'commun' ? 'Commun' : 'Séparés'], ['Temps', T[q.temps] + (q.temps === 'commun' ? ' : ' + dur(+q.duree || 0) : '')], ['Arrêt', q.arret === 'commun' ? 'Commun' : 'Individuel'], ['Format', F]];
+      return `${o.desc ? `<p style="margin-bottom:1rem;color:var(--ink3)">${esc(o.desc)}</p>` : ''}<div class="facts2">${f.map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}</div>
+        <p style="margin-top:1rem;font-size:.85rem;font-weight:700">Groupes</p><div class="obs">${(q.groupes || []).map(g => `<span style="border-left:6px solid ${esc(/^#[0-9a-f]{6}$/i.test(g.color || g.couleur) ? (g.couleur) : '#64748b')}">${esc(g.nom)}${+g.vitesse ? ' · ' + g.vitesse + ' km/h' : ''}</span>`).join('')}</div>
+        <p class="warn" style="margin-top:1rem">Le modèle ne contient aucun élève : vous répartissez votre classe dans les groupes après l’import.</p>`;
+    },
     creatournoi(o) {
       const c = o.cfg || {}, F = { rr: 'Championnat', pools: 'Poules seules', groups: 'Poules + phase finale', ko: 'Élimination directe' };
       const R = { auto: 'Arbitre désigné par l’appli', manual: 'Arbitre choisi à chaque match', none: 'Auto-arbitrage' };
