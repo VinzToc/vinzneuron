@@ -73,6 +73,10 @@ window.BIBLIO = {
   niveaux: ['Cycle 3', 'Cycle 4', 'Lycée GT', 'Lycée Pro', 'Tous niveaux', 'AS-UNSS'],
 
   modeles: [
+    { app: 'stepeps', titre: "Cardio 1", fichier: 'modeles/stepeps/Cardio_1.json',
+      activite: "Step", niveau: "Lycée Pro", auteur: "VinZ'NeuroN", date: '2026-12-04',
+      desc: "Exagérer les mouvements, regard droit devant, bras fléchis mains remontées vers le buste. Tout arrêt de plus de 15s est pénalisant pour la FC" },
+
     { app: 'compeval', titre: 'Badminton – AFL1 cycle 4', fichier: 'modeles/compeval/CompEval_grille_Badminton_AFL1_cycle4.json',
       activite: 'Badminton', niveau: 'Cycle 4', auteur: "VinZ'Neuron", date: '2026-11-30',
       desc: '4 compétences (rupture de l’échange, déplacements, analyse, arbitrage) × 4 niveaux, note sur 20.' },

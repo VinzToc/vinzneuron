@@ -1,0 +1,136 @@
+{
+ "app": "stepeps",
+ "type": "modele",
+ "v": 1,
+ "nom": "Cardio 1",
+ "desc": "Exagérer les mouvements, regard droit devant, bras fléchis mains remontées vers le buste.\nTout arrêt de plus de 15s est pénalisant pour la FC",
+ "seances": [
+  {
+   "k": "S",
+   "v": 1,
+   "t": "Cardio 1",
+   "o": 2,
+   "i": 90,
+   "n": 5,
+   "rp": 1,
+   "w": 240,
+   "R": 120,
+   "e": 420,
+   "rc": 180,
+   "c": "Exagérer les mouvements, regard droit devant, bras fléchis mains remontées vers le buste.\nTout arrêt de plus de 15s est pénalisant pour la FC",
+   "ench": {
+    "nom": "Mon enchaînement",
+    "b": [
+     [
+      "vstep",
+      "3genoux",
+      "3tf",
+      "basicc",
+      "basicc",
+      "vstep"
+     ],
+     [
+      "basic",
+      "3genoux",
+      "traverse",
+      "3tf",
+      "traverse",
+      "basic"
+     ]
+    ]
+   }
+  }
+ ],
+ "blocs": [],
+ "enchainements": [
+  {
+   "nom": "Mon enchaînement",
+   "blocs": [
+    {
+     "pas": [
+      "vstep",
+      "3genoux",
+      "3tf",
+      "basicc",
+      "basicc",
+      "vstep"
+     ],
+     "detail": [
+      {
+       "nom": "V-step",
+       "t": 4,
+       "niv": 2
+      },
+      {
+       "nom": "3 genoux",
+       "t": 8,
+       "niv": 1
+      },
+      {
+       "nom": "3 talon-fesse",
+       "t": 8,
+       "niv": 2
+      },
+      {
+       "nom": "Basic en courant",
+       "t": 4,
+       "niv": 4
+      },
+      {
+       "nom": "Basic en courant",
+       "t": 4,
+       "niv": 4
+      },
+      {
+       "nom": "V-step",
+       "t": 4,
+       "niv": 2
+      }
+     ]
+    },
+    {
+     "pas": [
+      "basic",
+      "3genoux",
+      "traverse",
+      "3tf",
+      "traverse",
+      "basic"
+     ],
+     "detail": [
+      {
+       "nom": "Basic",
+       "t": 4,
+       "niv": 1
+      },
+      {
+       "nom": "3 genoux",
+       "t": 8,
+       "niv": 1
+      },
+      {
+       "nom": "Traverse",
+       "t": 4,
+       "niv": 2
+      },
+      {
+       "nom": "3 talon-fesse",
+       "t": 8,
+       "niv": 2
+      },
+      {
+       "nom": "Traverse",
+       "t": 4,
+       "niv": 2
+      },
+      {
+       "nom": "Basic",
+       "t": 4,
+       "niv": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
