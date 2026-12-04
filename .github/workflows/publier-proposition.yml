@@ -1,0 +1,47 @@
+# Publie une proposition de la bibliothèque quand l'administrateur ajoute l'étiquette « publier » au ticket.
+name: Publier une proposition de modèle
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+jobs:
+  publier:
+    if: github.event.label.name == 'publier' && contains(github.event.issue.labels.*.name, 'proposition') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ranger le fichier et compléter le catalogue
+        id: pub
+        env:
+          TICKET: ${{ github.event.issue.body }}
+        run: node outils/publier-proposition.mjs
+      - name: Enregistrer et publier
+        env:
+          TITRE: ${{ steps.pub.outputs.titre }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "Bibliothèque VinZ'Neuron"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque
+          git commit -m "Bibliothèque : publication de « $TITRE » (proposition #$NUM)"
+          git push
+      - name: Relancer la mise en ligne du site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - name: Prévenir et fermer le ticket
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FICHIER: ${{ steps.pub.outputs.fichier }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "✅ Publié dans la bibliothèque : \`$FICHIER\` (en ligne d'ici 1 à 2 minutes)."
+          gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}
+      - name: Signaler un échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "⚠️ La publication automatique a échoué. Détails dans l'onglet Actions du dépôt : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

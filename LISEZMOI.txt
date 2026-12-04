@@ -25,6 +25,45 @@ AJOUTER UN MODÈLE  →  bibliotheque/catalogue.js
   3. Déposez le fichier dans bibliotheque/modeles/<appli>/.
   Rappel : aucun nom d'élève dans un fichier publié.
 
+PUBLICATION SUR VALIDATION (sans toucher aux fichiers)
+  Les propositions (formulaire « Proposer un modèle » du site, bouton
+  « Proposer à la bibliothèque » des applis) arrivent comme TICKETS
+  dans ce dépôt (onglet Issues), avec l'étiquette « proposition ».
+  → Pour PUBLIER : ajoutez l'étiquette « publier » au ticket. Le fichier
+    est rangé dans bibliotheque/modeles/<appli>/, la fiche ajoutée au
+    catalogue, le site mis à jour et le ticket fermé automatiquement
+    (.github/workflows/publier-proposition.yml). Vous pouvez d'abord
+    corriger titre, niveau… dans la partie "fiche" du bloc de données.
+  → Pour REFUSER : fermez le ticket.
+  Tant que bibliotheque/relais.json a une adresse vide, tout continue
+  de passer par e-mail.
+
+  INSTALLATION (une seule fois, 10 à 15 minutes)
+  1. Clé GitHub : github.com → photo de profil → Settings → Developer
+     settings → Personal access tokens → Fine-grained tokens →
+     Generate new token. Nom : « Relais bibliothèque » ; expiration :
+     1 an (notez la date) ; Repository access : Only select
+     repositories → vinzneuron ; Permissions → Repository permissions
+     → Issues : Read and write. Générez et copiez la clé (github_pat_…).
+  2. Relais : script.google.com → Nouveau projet, nommé « Relais
+     bibliothèque VinZ'Neuron ». Remplacez le contenu de Code.gs par
+     celui de outils/relais-bibliotheque.gs. Enregistrez.
+  3. Roue dentée (Paramètres du projet) → Propriétés du script →
+     Ajouter : propriété GITHUB_TOKEN, valeur = la clé de l'étape 1.
+  4. Déployer → Nouveau déploiement → type « Application Web ».
+     Exécuter en tant que : Moi ; Qui a accès : Tout le monde.
+     Déployer, autorisez l'accès (Paramètres avancés → Accéder au
+     projet), puis copiez l'URL de l'application Web (…/exec).
+  5. Collez cette URL dans bibliotheque/relais.json : {"url": "…/exec"}
+     (ou envoyez-la à Claude qui s'en charge).
+  6. Dans ce dépôt : Issues → Labels → New label « publier ».
+     Pour être prévenu : bouton Watch → Custom → Issues (e-mail et
+     appli GitHub sur le téléphone).
+  Test : envoyez un modèle avec le formulaire du site, ajoutez
+  « publier » au ticket créé, le modèle apparaît 1 à 2 minutes plus tard.
+  Si le relais est modifié : Déployer → Gérer les déploiements →
+  modifier → Nouvelle version (l'URL ne change pas).
+
 MODÈLES STEPEPS (StepEPS Prof / StepCarnet)
   Les enseignants envoient leurs propositions depuis l'appli (bouton
   « Partager… » → « Proposer à la bibliothèque ») : le fichier .json

@@ -104,6 +104,10 @@
   .form .full{grid-column:1/-1}
   pre.out{background:var(--ink);color:#ffd9bf;padding:1rem;border-radius:14px;font-size:.78rem;overflow:auto;white-space:pre-wrap;margin-top:.6rem}
   .chk{font-size:.85rem;margin-top:.6rem}
+  .pform{background:#fff;border:1.5px solid var(--sand);border-radius:24px;padding:1.4rem 1.5rem;margin-top:2rem}
+  .pform h3{font-family:var(--display);font-size:1.3rem}.pform .ck{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;color:var(--ink2)}.pform .ck input{margin-top:.2rem}
+  .pform .piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.pform .acts{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1rem}
+  .pmsg{margin-top:.8rem;font-size:.9rem;font-weight:600}.pmsg.ok{color:#126b2a}.pmsg.ko{color:#b42318}
   @media (max-width:860px){.how,.propose,.form{grid-template-columns:1fr}.filters{top:72px}.result{margin-left:0}}
 </style>
 </head>
@@ -180,10 +184,10 @@
         <p class="lead">Une grille qui marche bien, une séance qui fait transpirer, un panneau malin ? Faites-en profiter les collègues.</p>
         <div class="psteps">
           <div><b>1</b><span><strong>Exportez</strong> le modèle depuis l'appli (voir « Applis compatibles » ci-dessus).</span></div>
-          <div><b>2</b><span><strong>Envoyez-le</strong> par e-mail avec : titre, activité, niveau, quelques mots de présentation et le nom à afficher.</span></div>
+          <div><b>2</b><span><strong>Envoyez-le</strong> avec le formulaire ci-dessous : titre, activité, niveau, quelques mots de présentation et le nom à afficher.</span></div>
           <div><b>3</b><span><strong>Il est vérifié</strong> puis publié dans la bibliothèque, avec votre nom.</span></div>
         </div>
-        <a class="btn btn-o" id="mailto" href="mailto:vinzneuron@gmail.com">✉ Envoyer un modèle</a>
+        <a class="btn btn-o" href="#pForm">📤 Proposer un modèle</a>
       </div>
       <div class="rules rv">
         <h3>Avant d'envoyer ✔</h3>
@@ -195,6 +199,24 @@
         </ul>
       </div>
     </div>
+
+    <!-- Formulaire public : envoie la proposition au relais (bibliotheque/relais.json), sinon par e-mail -->
+    <form class="pform rv" id="pForm" novalidate>
+      <h3>📤 Proposer un modèle</h3>
+      <div class="form">
+        <label>Appli<select id="pApp"></select></label>
+        <label>Fichier exporté depuis l'appli<input type="file" id="pFile" accept=".json,.csv,.xlsx" required></label>
+        <label>Titre<input id="pTitre" required maxlength="90" placeholder="Badminton – AFL1 cycle 4"></label>
+        <label>Activité<input id="pAct" maxlength="40" placeholder="Badminton"></label>
+        <label>Niveau<select id="pNiv"></select></label>
+        <label>Nom à afficher<input id="pAut" required maxlength="40" placeholder="Prénom N."></label>
+        <label class="full">Présentation (1 à 2 phrases)<textarea id="pDesc" rows="2" required maxlength="400"></textarea></label>
+        <input id="pPiege" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="full ck"><input type="checkbox" id="pLic" required> <span>Le fichier ne contient aucune donnée d'élève, et j'accepte qu'il soit librement réutilisé et modifié par d'autres enseignants.</span></label>
+      </div>
+      <div class="acts"><button class="btn btn-o" id="pGo">Envoyer ma proposition</button><a id="mailto" href="mailto:vinzneuron@gmail.com" style="font-size:.88rem">ou l'envoyer par e-mail</a></div>
+      <p class="pmsg" id="pMsg" role="status" aria-live="polite"></p>
+    </form>
 
     <!-- Outil de l'administrateur du site : prépare la fiche à coller dans bibliotheque/catalogue.js -->
     <details class="author">
@@ -446,6 +468,34 @@
   /* ── lien de proposition pré-rempli ── */
   $('#mailto').href = 'mailto:vinzneuron@gmail.com?subject=' + encodeURIComponent('Bibliothèque VinZ\'Neuron – proposition de modèle') + '&body=' + encodeURIComponent(
     'Bonjour,\n\nJe propose le modèle joint pour la bibliothèque.\n\nAppli : \nTitre : \nActivité : \nNiveau : \nPrésentation (1-2 phrases) : \nNom à afficher : \n\n☐ Le fichier ne contient aucun nom d\'élève.\n☐ J\'accepte qu\'il soit librement réutilisé et modifié.\n\nMerci !');
+
+  /* ── formulaire « Proposer un modèle » : envoi direct au relais (Google Apps Script → ticket GitHub), sinon e-mail ── */
+  const pApps = Object.entries(APPS).filter(([, a]) => a.statut === 'ok');
+  $('#pApp').innerHTML = pApps.map(([id, a]) => `<option value="${id}">${esc(a.nom)} (${esc(a.format || '')})</option>`).join('');
+  $('#pNiv').innerHTML = (B.niveaux || []).map(n => `<option>${esc(n)}</option>`).join('');
+  let relais = null; fetch(ROOT + 'relais.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => { relais = j.url || null; }).catch(() => {});
+  const pMsg = (t, ok) => { $('#pMsg').textContent = t; $('#pMsg').className = 'pmsg ' + (ok === true ? 'ok' : ok === false ? 'ko' : ''); };
+  $('#pFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; pMsg('');
+    if (/\.json$/i.test(f.name)) try { const d = JSON.parse(await f.text()), bi = d.biblio || {};
+      const app = APPS[d.app] ? d.app : d.grille || d.items ? 'compeval' : d.cfg ? 'creatournoi' : null; if (app && APPS[app]) $('#pApp').value = app;
+      [['#pTitre', bi.titre || d.nom], ['#pAct', bi.activite], ['#pAut', bi.auteur], ['#pDesc', bi.desc || d.desc]].forEach(([k, v]) => { if (v && !$(k).value) $(k).value = v; }); if (bi.niveau) $('#pNiv').value = bi.niveau;
+    } catch { pMsg('⚠️ Ce fichier .json est illisible : vérifiez qu\'il a bien été exporté depuis l\'appli.', false); } };
+  const b64 = buf => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
+  $('#pForm').onsubmit = async e => { e.preventDefault(); const f = $('#pFile').files[0], v = k => $(k).value.trim();
+    if (!f || !v('#pTitre') || !v('#pAut') || !v('#pDesc')) return pMsg('Complétez le fichier, le titre, le nom à afficher et la présentation.', false);
+    if (!$('#pLic').checked) return pMsg('Cochez la case d\'acceptation pour envoyer votre modèle.', false);
+    if (f.size > 45000) return pMsg('Ce fichier est trop lourd pour l\'envoi direct : envoyez-le par e-mail (lien ci-dessous).', false);
+    const xl = /\.xlsx$/i.test(f.name), d = { app: v('#pApp'), licence: true, piege: v('#pPiege'), origine: 'formulaire du site',
+      fiche: { titre: v('#pTitre'), activite: v('#pAct'), niveau: v('#pNiv'), auteur: v('#pAut'), desc: v('#pDesc') },
+      fichier: { nom: f.name, encodage: xl ? 'base64' : 'texte', contenu: xl ? b64(await f.arrayBuffer()) : await f.text() } };
+    if (!relais) { pMsg('L\'envoi direct n\'est pas encore activé : votre messagerie s\'ouvre, joignez-y le fichier.'); location.href = mailtoProp(d); return; }
+    $('#pGo').disabled = true; pMsg('Envoi en cours…');
+    try { const r = await (await fetch(relais, { method: 'POST', body: JSON.stringify(d) })).json(); if (!r.ok) throw new Error(r.erreur || 'refus');
+      pMsg(`✅ Merci ! Votre proposition est bien arrivée${r.numero ? ' (n° ' + r.numero + ')' : ''} : elle sera publiée dans la bibliothèque après vérification.`, true); $('#pForm').reset(); }
+    catch (er) { pMsg(`⚠️ Envoi impossible (${er.message}). Vous pouvez l'envoyer par e-mail avec le lien ci-dessous.`, false); }
+    finally { $('#pGo').disabled = false; } };
+  const mailtoProp = d => 'mailto:vinzneuron@gmail.com?subject=' + encodeURIComponent('Bibliothèque VinZ\'Neuron – proposition : ' + d.fiche.titre) + '&body=' + encodeURIComponent(
+    `Bonjour,\n\nJe propose le modèle joint (${d.fichier.nom}) pour la bibliothèque.\n\nAppli : ${APPS[d.app]?.nom || d.app}\nTitre : ${d.fiche.titre}\nActivité : ${d.fiche.activite}\nNiveau : ${d.fiche.niveau}\nPrésentation : ${d.fiche.desc}\nNom à afficher : ${d.fiche.auteur}\n\n☑ Aucune donnée d'élève, réutilisation libre acceptée.\n\nMerci !`);
 
   /* ── espace auteur : vérifie le fichier et prépare la fiche du catalogue ── */
   const okApps = Object.entries(APPS).filter(([, a]) => a.statut === 'ok' || a.format);
