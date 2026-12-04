@@ -1,0 +1,86 @@
+{
+ "app": "tabatimer",
+ "type": "modele",
+ "v": 1,
+ "nom": "Tabata classique – 2 blocs",
+ "desc": "",
+ "seances": [
+  {
+   "name": "Tabata classique – 2 blocs",
+   "series": [
+    {
+     "name": "Préparation",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "prepa",
+       "label": "Préparation",
+       "d": 10,
+       "color": "#14b8a6"
+      }
+     ]
+    },
+    {
+     "name": "Tabata 1",
+     "reps": 8,
+     "blocks": [
+      {
+       "type": "travail",
+       "label": "Travail",
+       "d": 20,
+       "color": "#16a34a"
+      },
+      {
+       "type": "repos",
+       "label": "Repos",
+       "d": 10,
+       "color": "#f97316"
+      }
+     ]
+    },
+    {
+     "name": "Pause",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "recup",
+       "label": "Récupération active",
+       "d": 60,
+       "color": "#2563eb"
+      }
+     ]
+    },
+    {
+     "name": "Tabata 2",
+     "reps": 8,
+     "blocks": [
+      {
+       "type": "travail",
+       "label": "Travail",
+       "d": 20,
+       "color": "#16a34a"
+      },
+      {
+       "type": "repos",
+       "label": "Repos",
+       "d": 10,
+       "color": "#f97316"
+      }
+     ]
+    },
+    {
+     "name": "Retour au calme",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "debrief",
+       "label": "Étirements / ressenti",
+       "d": 120,
+       "color": "#64748b"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

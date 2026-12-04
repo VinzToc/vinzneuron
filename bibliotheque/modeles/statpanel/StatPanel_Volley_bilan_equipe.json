@@ -1,0 +1,82 @@
+{
+ "app": "statpanel",
+ "type": "modele",
+ "v": 1,
+ "nom": "Volley-ball – bilan d'équipe",
+ "desc": "",
+ "panneaux": [
+  {
+   "nom": "Volley-ball – bilan d'équipe",
+   "layout": "grid",
+   "zones": [
+    "Nos points",
+    "Nos fautes"
+   ],
+   "buttons": [
+    {
+     "label": "Attaque gagnante",
+     "type": "+",
+     "val": 1.0,
+     "color": "#16a34a",
+     "zone": 0
+    },
+    {
+     "label": "Service gagnant",
+     "type": "+",
+     "val": 1.0,
+     "color": "#22c55e",
+     "zone": 0
+    },
+    {
+     "label": "Contre gagnant",
+     "type": "+",
+     "val": 1.0,
+     "color": "#0ea5e9",
+     "zone": 0
+    },
+    {
+     "label": "Faute adverse",
+     "type": "+",
+     "val": 1.0,
+     "color": "#64748b",
+     "zone": 0
+    },
+    {
+     "label": "Service raté",
+     "type": "-",
+     "val": 1.0,
+     "color": "#f97316",
+     "zone": 1
+    },
+    {
+     "label": "Ballon dehors",
+     "type": "-",
+     "val": 1.0,
+     "color": "#ef4444",
+     "zone": 1
+    },
+    {
+     "label": "Filet / touche",
+     "type": "-",
+     "val": 1.0,
+     "color": "#ec4899",
+     "zone": 1
+    },
+    {
+     "label": "Ballon tombé chez nous",
+     "type": "-",
+     "val": 1.0,
+     "color": "#a855f7",
+     "zone": 1
+    }
+   ],
+   "chrono": {
+    "mode": "up",
+    "dur": 600
+   },
+   "periode": "Set",
+   "vib": true,
+   "consigne": "Observe ton équipe : un clic par action. Compare les points gagnés et les fautes à chaque set."
+  }
+ ]
+}

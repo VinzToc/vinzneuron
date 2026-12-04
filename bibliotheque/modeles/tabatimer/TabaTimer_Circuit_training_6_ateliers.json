@@ -1,0 +1,122 @@
+{
+ "app": "tabatimer",
+ "type": "modele",
+ "v": 1,
+ "nom": "Circuit training – 6 ateliers",
+ "desc": "",
+ "seances": [
+  {
+   "name": "Circuit training – 6 ateliers",
+   "series": [
+    {
+     "name": "Échauffement",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "echauf",
+       "label": "Échauffement",
+       "d": 300,
+       "color": "#8b5cf6"
+      }
+     ]
+    },
+    {
+     "name": "Circuit",
+     "reps": 3,
+     "blocks": [
+      {
+       "type": "travail",
+       "label": "Atelier 1 – Squats",
+       "d": 40,
+       "color": "#16a34a"
+      },
+      {
+       "type": "transition",
+       "label": "Change d'atelier",
+       "d": 20,
+       "color": "#eab308"
+      },
+      {
+       "type": "travail",
+       "label": "Atelier 2 – Gainage",
+       "d": 40,
+       "color": "#16a34a"
+      },
+      {
+       "type": "transition",
+       "label": "Change d'atelier",
+       "d": 20,
+       "color": "#eab308"
+      },
+      {
+       "type": "travail",
+       "label": "Atelier 3 – Montées de genoux",
+       "d": 40,
+       "color": "#16a34a"
+      },
+      {
+       "type": "transition",
+       "label": "Change d'atelier",
+       "d": 20,
+       "color": "#eab308"
+      },
+      {
+       "type": "travail",
+       "label": "Atelier 4 – Pompes",
+       "d": 40,
+       "color": "#16a34a"
+      },
+      {
+       "type": "transition",
+       "label": "Change d'atelier",
+       "d": 20,
+       "color": "#eab308"
+      },
+      {
+       "type": "travail",
+       "label": "Atelier 5 – Fentes",
+       "d": 40,
+       "color": "#16a34a"
+      },
+      {
+       "type": "transition",
+       "label": "Change d'atelier",
+       "d": 20,
+       "color": "#eab308"
+      },
+      {
+       "type": "travail",
+       "label": "Atelier 6 – Burpees",
+       "d": 40,
+       "color": "#16a34a"
+      },
+      {
+       "type": "repos",
+       "label": "Repos entre les tours",
+       "d": 90,
+       "color": "#f97316"
+      }
+     ]
+    },
+    {
+     "name": "Bilan",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "fc",
+       "label": "Prise de FC",
+       "d": 30,
+       "color": "#ec4899"
+      },
+      {
+       "type": "debrief",
+       "label": "Débrief",
+       "d": 120,
+       "color": "#64748b"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

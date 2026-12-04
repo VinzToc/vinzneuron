@@ -1,0 +1,75 @@
+{
+ "app": "statpanel",
+ "type": "modele",
+ "v": 1,
+ "nom": "Arbitrage – observation de l'arbitre",
+ "desc": "",
+ "panneaux": [
+  {
+   "nom": "Arbitrage – observation de l'arbitre",
+   "layout": "grid",
+   "zones": [
+    "Décisions",
+    "Attitude"
+   ],
+   "buttons": [
+    {
+     "label": "Décision juste",
+     "type": "+",
+     "val": 1.0,
+     "color": "#16a34a",
+     "zone": 0
+    },
+    {
+     "label": "Avantage bien laissé",
+     "type": "+",
+     "val": 1.0,
+     "color": "#22c55e",
+     "zone": 0
+    },
+    {
+     "label": "Faute non sifflée",
+     "type": "-",
+     "val": 1.0,
+     "color": "#f97316",
+     "zone": 0
+    },
+    {
+     "label": "Décision erronée",
+     "type": "-",
+     "val": 1.0,
+     "color": "#ef4444",
+     "zone": 0
+    },
+    {
+     "label": "Geste clair",
+     "type": "+",
+     "val": 1.0,
+     "color": "#0ea5e9",
+     "zone": 1
+    },
+    {
+     "label": "Coup de sifflet net",
+     "type": "+",
+     "val": 1.0,
+     "color": "#6366f1",
+     "zone": 1
+    },
+    {
+     "label": "Hésitation",
+     "type": "-",
+     "val": 1.0,
+     "color": "#a855f7",
+     "zone": 1
+    }
+   ],
+   "chrono": {
+    "mode": "up",
+    "dur": 600
+   },
+   "periode": "Période",
+   "vib": true,
+   "consigne": "Observe l'arbitre : chaque décision juste ou erronée, et ses gestes / sa voix."
+  }
+ ]
+}

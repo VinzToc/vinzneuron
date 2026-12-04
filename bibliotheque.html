@@ -201,7 +201,7 @@
       <h3>📤 Proposer un modèle</h3>
       <div class="form">
         <label>Appli<select id="pApp"></select></label>
-        <label>Fichier exporté depuis l'appli<input type="file" id="pFile" accept=".json,.csv,.xlsx" required></label>
+        <label>Fichier exporté depuis l'appli<input type="file" id="pFile" accept=".json,application/json" required></label>
         <label>Titre<input id="pTitre" required maxlength="90" placeholder="Badminton – AFL1 cycle 4"></label>
         <label>Activité<input id="pAct" maxlength="40" placeholder="Badminton"></label>
         <label>Niveau<select id="pNiv"></select></label>
@@ -334,15 +334,12 @@
       <div class="pv-wrap"><table class="grid"><thead><tr><th style="background:var(--ink2)">Compétence${g.mode !== 'pts' ? ` <small style="opacity:.7">(points / ${tot})</small>` : ''}</th>${g.niveaux.map(n => `<th style="background:${esc(n.couleur)}">${esc(n.nom)}${g.mode !== 'pts' ? ` <small style="opacity:.85">· ${n.pct} %</small>` : ''}</th>`).join('')}</tr></thead>
       <tbody>${g.items.map(it => `<tr><th>${esc(it.nom)}<small>${it.pts} pts</small></th>${g.niveaux.map((_, j) => `<td>${esc((it.ind || [])[j] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     },
-    tabatimer(txt) {
-      const rows = csvRows(txt), S = new Map(); let total = 0;
-      rows.forEach(([seance, ns, nom, reps, type, lib, d, col]) => { if (!S.has(ns)) S.set(ns, { nom, reps: Math.max(1, +reps || 1), b: [] }); S.get(ns).b.push({ lib, d: +d || 0, col }); });
-      const html = [...S.values()].map(s => {
-        const sd = s.b.reduce((a, x) => a + x.d, 0); total += sd * s.reps;
-        return `<div class="serie"><h4>${esc(s.nom)} <small>${s.reps > 1 ? '× ' + s.reps + ' · ' : ''}${dur(sd * s.reps)}</small></h4>
-        <div class="bar">${s.b.map(x => `<div style="flex:${Math.max(x.d, 8)};background:${esc(x.col)}" title="${esc(x.lib)} – ${dur(x.d)}">${esc(x.lib)}<br>${dur(x.d)}</div>`).join('')}</div></div>`;
-      }).join('');
-      return `<div class="pv-info"><span>${rows[0] ? esc(rows[0][0]) : ''}</span><span>${S.size} séries</span><span>Durée totale ≈ ${dur(total)}</span></div>${html}`;
+    tabatimer(o) {
+      const L = Array.isArray(o.seances) ? o.seances : [], w = L[0] || { series: [] }; let total = 0;
+      const html = w.series.map(x => { const reps = Math.max(1, +x.reps || 1), sd = (x.blocks || []).reduce((a, b) => a + (+b.d || 0), 0); total += sd * reps;
+        return `<div class="serie"><h4>${esc(x.name)} <small>${reps > 1 ? '× ' + reps + ' · ' : ''}${dur(sd * reps)}</small></h4>
+        <div class="bar">${(x.blocks || []).map(b => `<div style="flex:${Math.max(+b.d || 0, 8)};background:${esc(/^#[0-9a-f]{6}$/i.test(b.color) ? b.color : '#64748b')}" title="${esc(b.label)} – ${dur(+b.d || 0)}">${esc(b.label)}<br>${dur(+b.d || 0)}</div>`).join('')}</div></div>`; }).join('');
+      return `<div class="pv-info"><span>${esc(w.name || o.nom || '')}</span><span>${w.series.length} séries</span><span>Durée totale ≈ ${dur(total)}</span></div>${html}`;
     },
     creatournoi(o) {
       const c = o.cfg || {}, F = { rr: 'Championnat', pools: 'Poules seules', groups: 'Poules + phase finale', ko: 'Élimination directe' };
@@ -400,10 +397,11 @@
         ${seances}${B.map(x => bloc({ detail: x.detail }, x.nom || 'Bloc')).join('')}${E.map(e => `<h4 style="margin:.8rem 0 .4rem">🎵 ${esc(e.nom)}</h4>` + e.blocs.map((x, i) => bloc(x, 'Bloc ' + (i + 1))).join('')).join('')}
         ${B.length || E.length ? `<div class="obs" style="margin-top:.6rem">${Object.entries(NOMN).map(([k, n]) => `<span><i style="display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:${NIV[k]};vertical-align:-1px;margin-right:.3rem"></i>${n}</span>`).join('')}</div>` : ''}`;
     },
-    statpanel(_, m) {
-      const p = m.apercu; if (!p) return '<p class="warn">Aperçu non disponible pour ce panneau.</p>';
-      return `<div class="pv-info"><span>${p.boutons.length} boutons</span><span>${p.zones.length} zone${p.zones.length > 1 ? 's' : ''}</span></div>` +
-        p.zones.map((z, zi) => `<div class="zone"><h4>${esc(z)}</h4><div class="btns">${p.boutons.filter(b => b[3] === zi).map(b => `<div style="background:${esc(b[2])}"><i>${b[1] === '-' ? '−' : '+'}</i>${esc(b[0])}</div>`).join('')}</div></div>`).join('');
+    statpanel(o) {
+      const P = (o.panneaux || [])[0]; if (!P) return '<p class="warn">Aperçu non disponible pour ce panneau.</p>';
+      const Z = P.zones && P.zones.length ? P.zones : ['Zone 1'], B = P.buttons || [];
+      return `<div class="pv-info"><span>${B.length} boutons</span><span>${Z.length} zone${Z.length > 1 ? 's' : ''}</span></div>` +
+        Z.map((z, zi) => `<div class="zone"><h4>${esc(z)}</h4><div class="btns">${B.filter(b => (+b.zone || 0) === zi).map(b => `<div style="background:${esc(/^#[0-9a-f]{6}$/i.test(b.color) ? b.color : '#64748b')}"><i>${b.type === '-' ? '−' : '+'}</i>${esc(b.label)}</div>`).join('')}</div></div>`).join('');
     }
   };
 
@@ -424,11 +422,8 @@
     dlg.showModal();
     let pv = '';
     try {
-      if (m.app === 'statpanel') pv = PREVIEW.statpanel(null, m);
-      else {
-        const r = await fetch(ROOT + m.fichier); if (!r.ok) throw 0;
-        pv = m.app === 'tabatimer' ? PREVIEW.tabatimer(await r.text()) : PREVIEW[m.app] ? PREVIEW[m.app](await r.json()) : '';
-      }
+      const r = await fetch(ROOT + m.fichier); if (!r.ok) throw 0;
+      pv = PREVIEW[m.app] ? PREVIEW[m.app](await r.json()) : '';
     } catch (e) {
       pv = `<p class="warn">L'aperçu s'affichera une fois le site en ligne (il n'est pas disponible quand la page est ouverte directement depuis un dossier de l'ordinateur). Le téléchargement fonctionne normalement.</p>`;
     }
@@ -455,17 +450,18 @@
   const pMsg = (t, ok) => { $('#pMsg').textContent = t; $('#pMsg').className = 'pmsg ' + (ok === true ? 'ok' : ok === false ? 'ko' : ''); };
   $('#pFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; pMsg('');
     if (/\.json$/i.test(f.name)) try { const d = JSON.parse(await f.text()), bi = d.biblio || {};
-      const app = APPS[d.app] ? d.app : d.grille || d.items ? 'compeval' : d.cfg ? 'creatournoi' : null; if (app && APPS[app]) $('#pApp').value = app;
+      const la = String(d.app || '').toLowerCase(), app = APPS[la] ? la : d.grille || d.items ? 'compeval' : d.cfg ? 'creatournoi' : null; if (app && APPS[app]) $('#pApp').value = app;
       [['#pTitre', bi.titre || d.nom], ['#pAct', bi.activite], ['#pAut', bi.auteur], ['#pDesc', bi.desc || d.desc]].forEach(([k, v]) => { if (v && !$(k).value) $(k).value = v; }); if (bi.niveau) $('#pNiv').value = bi.niveau;
     } catch { pMsg('⚠️ Ce fichier .json est illisible : vérifiez qu\'il a bien été exporté depuis l\'appli.', false); } };
-  const b64 = buf => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
   $('#pForm').onsubmit = async e => { e.preventDefault(); const f = $('#pFile').files[0], v = k => $(k).value.trim();
     if (!f || !v('#pTitre') || !v('#pAut') || !v('#pDesc')) return pMsg('Complétez le fichier, le titre, le nom à afficher et la présentation.', false);
     if (!$('#pLic').checked) return pMsg('Cochez la case d\'acceptation pour envoyer votre modèle.', false);
     if (f.size > 45000) return pMsg('Ce fichier est trop lourd pour l\'envoi direct : envoyez-le par e-mail (lien ci-dessous).', false);
-    const xl = /\.xlsx$/i.test(f.name), d = { app: v('#pApp'), licence: true, piege: v('#pPiege'), origine: 'formulaire du site',
+    if (!/\.json$/i.test(f.name)) return pMsg('Seuls les fichiers .json sont acceptés : utilisez le bouton « Partager » de l\'appli.', false);
+    let txt; try { txt = await f.text(); JSON.parse(txt); } catch { return pMsg('Ce fichier .json est illisible : vérifiez qu\'il a bien été exporté depuis l\'appli.', false); }
+    const d = { app: v('#pApp'), licence: true, piege: v('#pPiege'), origine: 'formulaire du site',
       fiche: { titre: v('#pTitre'), activite: v('#pAct'), niveau: v('#pNiv'), auteur: v('#pAut'), desc: v('#pDesc') },
-      fichier: { nom: f.name, encodage: xl ? 'base64' : 'texte', contenu: xl ? b64(await f.arrayBuffer()) : await f.text() } };
+      fichier: { nom: f.name, encodage: 'texte', contenu: txt } };
     if (!relais) { pMsg('L\'envoi direct n\'est pas encore activé : votre messagerie s\'ouvre, joignez-y le fichier.'); location.href = mailtoProp(d); return; }
     $('#pGo').disabled = true; pMsg('Envoi en cours…');
     try { const r = await (await fetch(relais, { method: 'POST', body: JSON.stringify(d) })).json(); if (!r.ok) throw new Error(r.erreur || 'refus');

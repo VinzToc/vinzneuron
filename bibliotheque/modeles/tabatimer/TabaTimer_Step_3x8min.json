@@ -1,0 +1,80 @@
+{
+ "app": "tabatimer",
+ "type": "modele",
+ "v": 1,
+ "nom": "Step – 3 séries de 8 min",
+ "desc": "",
+ "seances": [
+  {
+   "name": "Step – 3 séries de 8 min",
+   "series": [
+    {
+     "name": "Échauffement",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "echauf",
+       "label": "Pas de base",
+       "d": 300,
+       "color": "#8b5cf6"
+      }
+     ]
+    },
+    {
+     "name": "Séries",
+     "reps": 2,
+     "blocks": [
+      {
+       "type": "travail",
+       "label": "Enchaînement chorégraphié",
+       "d": 480,
+       "color": "#16a34a"
+      },
+      {
+       "type": "fc",
+       "label": "Prise de FC",
+       "d": 30,
+       "color": "#ec4899"
+      },
+      {
+       "type": "recup",
+       "label": "Récupération",
+       "d": 180,
+       "color": "#2563eb"
+      }
+     ]
+    },
+    {
+     "name": "Dernière série",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "travail",
+       "label": "Enchaînement chorégraphié",
+       "d": 480,
+       "color": "#16a34a"
+      },
+      {
+       "type": "fc",
+       "label": "Prise de FC",
+       "d": 30,
+       "color": "#ec4899"
+      }
+     ]
+    },
+    {
+     "name": "Retour au calme",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "debrief",
+       "label": "Étirements / carnet",
+       "d": 180,
+       "color": "#64748b"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

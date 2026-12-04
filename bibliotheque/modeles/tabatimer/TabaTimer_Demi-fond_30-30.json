@@ -1,0 +1,98 @@
+{
+ "app": "tabatimer",
+ "type": "modele",
+ "v": 1,
+ "nom": "Demi-fond – 30/30 à VMA",
+ "desc": "",
+ "seances": [
+  {
+   "name": "Demi-fond – 30/30 à VMA",
+   "series": [
+    {
+     "name": "Échauffement",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "echauf",
+       "label": "Échauffement progressif",
+       "d": 600,
+       "color": "#8b5cf6"
+      }
+     ]
+    },
+    {
+     "name": "Bloc 1",
+     "reps": 8,
+     "blocks": [
+      {
+       "type": "travail",
+       "label": "Course à 100 % VMA",
+       "d": 30,
+       "color": "#16a34a"
+      },
+      {
+       "type": "recup",
+       "label": "Trot / marche",
+       "d": 30,
+       "color": "#2563eb"
+      }
+     ]
+    },
+    {
+     "name": "Pause",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "fc",
+       "label": "Prise de FC",
+       "d": 30,
+       "color": "#ec4899"
+      },
+      {
+       "type": "repos",
+       "label": "Récupération entre blocs",
+       "d": 180,
+       "color": "#f97316"
+      }
+     ]
+    },
+    {
+     "name": "Bloc 2",
+     "reps": 8,
+     "blocks": [
+      {
+       "type": "travail",
+       "label": "Course à 100 % VMA",
+       "d": 30,
+       "color": "#16a34a"
+      },
+      {
+       "type": "recup",
+       "label": "Trot / marche",
+       "d": 30,
+       "color": "#2563eb"
+      }
+     ]
+    },
+    {
+     "name": "Retour au calme",
+     "reps": 1,
+     "blocks": [
+      {
+       "type": "fc",
+       "label": "Prise de FC",
+       "d": 30,
+       "color": "#ec4899"
+      },
+      {
+       "type": "debrief",
+       "label": "Analyse : allure tenue ?",
+       "d": 180,
+       "color": "#64748b"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

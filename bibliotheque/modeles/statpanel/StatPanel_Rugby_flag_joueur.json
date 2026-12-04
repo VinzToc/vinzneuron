@@ -1,0 +1,82 @@
+{
+ "app": "statpanel",
+ "type": "modele",
+ "v": 1,
+ "nom": "Rugby flag – bilan du joueur",
+ "desc": "",
+ "panneaux": [
+  {
+   "nom": "Rugby flag – bilan du joueur",
+   "layout": "grid",
+   "zones": [
+    "Attaque",
+    "Défense"
+   ],
+   "buttons": [
+    {
+     "label": "Essai marqué",
+     "type": "+",
+     "val": 3.0,
+     "color": "#16a34a",
+     "zone": 0
+    },
+    {
+     "label": "Avancée avec ballon",
+     "type": "+",
+     "val": 1.0,
+     "color": "#22c55e",
+     "zone": 0
+    },
+    {
+     "label": "Passe arrière réussie",
+     "type": "+",
+     "val": 1.0,
+     "color": "#0ea5e9",
+     "zone": 0
+    },
+    {
+     "label": "En-avant",
+     "type": "-",
+     "val": 1.0,
+     "color": "#ef4444",
+     "zone": 0
+    },
+    {
+     "label": "Ballon perdu",
+     "type": "-",
+     "val": 1.0,
+     "color": "#f97316",
+     "zone": 0
+    },
+    {
+     "label": "Flag arraché",
+     "type": "+",
+     "val": 2.0,
+     "color": "#6366f1",
+     "zone": 1
+    },
+    {
+     "label": "Interception",
+     "type": "+",
+     "val": 1.0,
+     "color": "#8b5cf6",
+     "zone": 1
+    },
+    {
+     "label": "Hors-jeu",
+     "type": "-",
+     "val": 1.0,
+     "color": "#ec4899",
+     "zone": 1
+    }
+   ],
+   "chrono": {
+    "mode": "down",
+    "dur": 420
+   },
+   "periode": "Mi-temps",
+   "vib": true,
+   "consigne": "Observe ton partenaire. Avancer = gagner du terrain avec le ballon ; arracher un flag = plaquer."
+  }
+ ]
+}
