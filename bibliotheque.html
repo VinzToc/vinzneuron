@@ -262,6 +262,11 @@
   const $ = s => document.querySelector(s);
   const params = new URLSearchParams(location.search);
   let fApp = APPS[params.get('app')] ? params.get('app') : '', fAct = '', fNiv = '', q = '', sort = 'date';
+  /* Arrivée depuis une appli (?depuis=<id>, appli marquée importDirect dans le catalogue) : « ⬇ Télécharger » propose d'abord
+     le modèle à cette appli ouverte dans le même navigateur (canal BroadcastChannel « vinzneuron-biblio », réponse attendue
+     {type:'ack', id, ok, msg}) ; sans réponse, le fichier est téléchargé normalement. */
+  const DEP = APPS[params.get('depuis')] && APPS[params.get('depuis')].importDirect ? params.get('depuis') : '';
+  if (DEP && !params.get('app')) fApp = DEP;
 
   $('#hcount').textContent = `${M.length} modèles disponibles pour ${Object.values(APPS).filter(a => a.statut === 'ok').length} applis.`;
   const fmtDate = d => d ? new Date(d + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
@@ -302,7 +307,7 @@
           <div class="meta"><span>par ${esc(m.auteur || '—')}</span><span>${fmtDate(m.date)}</span></div>
           <div class="acts">
             <button class="btn btn-ghost btn-sm" data-open="${m.i}">👁 Aperçu</button>
-            <a class="btn btn-o btn-sm" href="${esc(ROOT + m.fichier)}" download="${esc(fileName(m.fichier))}">⬇ Télécharger</a>
+            <a class="btn btn-o btn-sm" href="${esc(ROOT + m.fichier)}" download="${esc(fileName(m.fichier))}" data-dl="${m.i}">⬇ Télécharger${DEP && m.app === DEP ? ' et importer' : ''}</a>
           </div>
         </div></article>`;
     }).join('') : '<p class="empty">Aucun modèle pour ces filtres… pour l\'instant ! <a href="#proposer">Proposez le vôtre →</a></p>';
@@ -420,7 +425,7 @@
     const steps = (a.importer || []).map(s => `<li>${esc(s)}</li>`).join('');
     const tail = `${a.note ? `<p class="warn" style="margin-top:1rem">ℹ️ ${esc(a.note)}</p>` : ''}
       <div class="imp"><h4>📂 Importer ce modèle dans ${esc(a.nom)}</h4><ol>${steps}</ol></div>
-      <div class="mfoot"><a class="btn btn-o" href="${esc(ROOT + m.fichier)}" download="${esc(fileName(m.fichier))}">⬇ Télécharger le modèle</a>
+      <div class="mfoot"><a class="btn btn-o" href="${esc(ROOT + m.fichier)}" download="${esc(fileName(m.fichier))}" data-dl="${m.i}">⬇ Télécharger${DEP && m.app === DEP ? ' et importer dans ' + esc(a.nom) : ' le modèle'}</a>
       ${a.importLien ? `<a class="btn btn-ink" href="${esc(a.url + '#modele=' + encodeURIComponent(new URL(ROOT + m.fichier, location.href).href))}" target="_blank" rel="noopener">📥 Importer dans ${esc(a.nomProf || a.nom)}</a>
         ${a.urlEleves ? `<a class="btn btn-eleve" href="${esc(a.urlEleves + '#modele=' + encodeURIComponent(new URL(ROOT + m.fichier, location.href).href))}" target="_blank" rel="noopener">📥 Importer dans ${esc(a.nomEleves || 'la version élèves')}</a>` : ''}`
       : `<a class="btn btn-ink" href="${esc(a.url)}" target="_blank" rel="noopener">Ouvrir ${esc(a.nom)} ↗</a>
@@ -437,6 +442,40 @@
     body.innerHTML = (pv || '') + tail;
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(+b.dataset.open); });
+
+  /* ── import direct dans l'appli d'origine (?depuis=…) ── */
+  const canal = DEP && 'BroadcastChannel' in window ? new BroadcastChannel('vinzneuron-biblio') : null;
+  function notif(html, ok) {
+    document.querySelectorAll('.dep-t').forEach(x => x.remove());
+    const d = document.createElement('div'); d.className = 'dep-t'; d.setAttribute('role', 'status');
+    d.style.cssText = `position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;max-width:calc(100% - 24px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;padding:12px 16px;border-radius:14px;background:#0f1d38;color:#fff;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.45);border:2px solid ${ok ? '#3ddc84' : '#ffcc1a'}`;
+    d.innerHTML = html + (DEP ? ` <button type="button" class="btn btn-o btn-sm">↩ Revenir à ${esc(APPS[DEP].nom)}</button>` : '');
+    const b = d.querySelector('button'); if (b) b.onclick = () => { window.close(); setTimeout(() => { location.href = APPS[DEP].url; }, 250); };
+    document.body.append(d); setTimeout(() => d.remove(), 12000);
+  }
+  async function versApp(m) {
+    if (!canal) return null; let data;
+    try { const r = await fetch(ROOT + m.fichier, { cache: 'no-cache' }); if (!r.ok) throw 0; data = await r.json(); } catch (e) { return null; }
+    const id = Math.random().toString(36).slice(2);
+    return new Promise(res => {
+      const on = ev => { const d = ev.data || {}; if (d.type === 'ack' && d.id === id) { clearTimeout(t); canal.removeEventListener('message', on); res(d); } };
+      const t = setTimeout(() => { canal.removeEventListener('message', on); res(null); }, 1600);
+      canal.addEventListener('message', on);
+      canal.postMessage({ type: 'import', app: m.app, id, titre: m.titre, fichier: new URL(ROOT + m.fichier, location.href).href, data });
+    });
+  }
+  document.addEventListener('click', async e => {
+    const a = e.target.closest('a[data-dl]'); if (!a || !DEP) return;
+    const m = M[+a.dataset.dl]; if (!m || m.app !== DEP) return;
+    e.preventDefault(); if (a.dataset.busy) return; a.dataset.busy = '1';
+    const lab = a.textContent; a.textContent = '⏳ Import…';
+    const r = await versApp(m); a.textContent = lab; delete a.dataset.busy;
+    if (r && r.ok) return notif(`✔ « ${esc(m.titre)} » importé dans ${esc(APPS[DEP].nom)}${r.msg ? ' · ' + esc(r.msg) : ''}`, true);
+    if (r && !r.ok) return notif(`⚠ ${esc(APPS[DEP].nom)} n'a pas pu importer ce fichier${r.msg ? ' : ' + esc(r.msg) : ''}.`, false);
+    const x = document.createElement('a'); x.href = a.href; x.download = a.getAttribute('download') || ''; document.body.append(x); x.click(); x.remove();
+    notif(`Fichier téléchargé. ${esc(APPS[DEP].nom)} n'est pas ouvert dans ce navigateur : importez-le dans l'appli avec « Importer un fichier .json ».`, false);
+  });
+  if (DEP) $('#models').insertAdjacentHTML('beforebegin', `<p class="lead" style="margin:0 0 1rem;padding:.8rem 1rem;border-radius:12px;border:2px dashed rgba(61,139,255,.6);font-size:1rem">📥 Ouvert depuis <strong>${esc(APPS[DEP].nom)}</strong> : le bouton « ⬇ Télécharger et importer » ajoute directement le modèle dans l'appli ouverte dans ce navigateur. Sinon, le fichier est téléchargé.</p>`);
 
   /* ── applis compatibles ── */
   $('#compatList').innerHTML = Object.entries(APPS).map(([id, a]) => `<div class="capp rv">

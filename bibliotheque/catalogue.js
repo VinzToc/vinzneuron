@@ -48,11 +48,11 @@ window.BIBLIO = {
       exporter: 'Sur un tournoi : « Modèle » → « Enregistrer et télécharger », puis « 📤 Partager » dans « Mes modèles ». Seuls les réglages sont gardés, sans élèves ni scores.'
     },
     multiconvert: {
-      nom: 'MultiConvert', type: 'Conversions & barèmes', format: '.json', statut: 'ok', importLien: true,
+      nom: 'MultiConvert', type: 'Conversions & barèmes', format: '.json', statut: 'ok', importLien: true, importDirect: true,
       url: 'https://vinztoc.github.io/MultiConvert/',
       icon: 'https://vinztoc.github.io/MesAppsEPS_Prof/icons/icon-192-MultiConvert.png',
       couleur: '#ffcc1a,#3d8bff',
-      importer: ['Ouvrez MultiConvert depuis MesAppsEPS Prof.', 'Onglet des modèles : bouton « Importer (.json) ».', 'Le modèle apparaît dans la liste : essayez-le dans l’onglet « Tester ».', 'Dans SuiviProf (même navigateur), ajoutez une colonne « 🔁 Conversion MultiConvert » et choisissez ce modèle.'],
+      importer: ['Ouvrez MultiConvert depuis MesAppsEPS Prof.', 'Accueil (Mes modèles) : bouton « 📚 Télécharger depuis la bibliothèque », puis « ⬇ Télécharger et importer » sur le modèle choisi : il arrive directement dans l’appli. Ou bien bouton « Importer un fichier .json ».', 'Le modèle apparaît dans la liste : essayez-le dans l’onglet « Tester ».', 'Dans SuiviProf (même navigateur), ajoutez une colonne « 🔁 Conversion MultiConvert » et choisissez ce modèle.'],
       exporter: 'Sur la carte du modèle : bouton « 📤 Partager ».'
     },
     stepeps: {
