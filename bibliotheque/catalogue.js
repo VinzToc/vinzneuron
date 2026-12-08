@@ -57,6 +57,7 @@ window.BIBLIO = {
     },
     stepeps: {
       nom: 'StepEPS', type: 'Séances & enchaînements de step', format: '.json', statut: 'ok', importLien: true,
+      rubriques: { seances: '⏱ Séances', enchainements: '🎵 Enchaînements & blocs' },   // chaque modèle StepEPS indique rubrique: 'seances' ou 'enchainements'
       url: 'https://vinztoc.github.io/Step_EPS_Prof/', nomProf: 'StepEPS Prof',
       urlEleves: 'https://vinztoc.github.io/Step_EPS_Eleve/', nomEleves: 'StepCarnet',
       icon: 'https://vinztoc.github.io/Step_EPS_Prof/icons/Icon-192-stepeps-prof.png',
@@ -85,7 +86,7 @@ window.BIBLIO = {
       activite: 'Demi-fond', niveau: 'Lycée GT', auteur: "VinZ'Neuron", date: '2026-12-04',
       desc: '3 séries de 6 min séparées de 2 min de récupération, deux groupes d’allure (10 et 12 km/h), arrêt commun.' },
 
-    { app: 'stepeps', titre: "Cardio 1", fichier: 'modeles/stepeps/Cardio_1.json',
+    { app: 'stepeps', titre: "Cardio 1", fichier: 'modeles/stepeps/Cardio_1.json', rubrique: 'seances',
       activite: "Step", niveau: "Lycée Pro", auteur: "VinZ'NeuroN", date: '2026-12-04',
       desc: "Exagérer les mouvements, regard droit devant, bras fléchis mains remontées vers le buste. Tout arrêt de plus de 15s est pénalisant pour la FC" },
 
@@ -99,7 +100,7 @@ window.BIBLIO = {
       activite: 'Acrosport', niveau: 'Cycle 4', auteur: "VinZ'Neuron", date: '2026-11-30',
       desc: 'Composition, exécution, sécurité (parade) et rôle de juge, avec indicateurs pour chaque niveau.' },
 
-    { app: 'stepeps', titre: 'Step – Mémorisation 3 × 7′', fichier: 'modeles/stepeps/StepEPS_Memorisation_3x7.json',
+    { app: 'stepeps', titre: 'Step – Mémorisation 3 × 7′', fichier: 'modeles/stepeps/StepEPS_Memorisation_3x7.json', rubrique: 'seances',
       activite: 'Step', niveau: 'Tous niveaux', auteur: "VinZ'Neuron", date: '2026-12-04',
       desc: '3 séries de 7 min à 70 % pour mémoriser les blocs en gardant une FC moyenne au-dessus de 120 bpm, avec une minute de pouls après chaque série.' },
 

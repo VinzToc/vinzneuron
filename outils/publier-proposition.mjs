@@ -22,7 +22,9 @@ const dat = JSON.parse(octets.toString('utf8'));                  // doit être 
 if (/"(eleves?|élèves?|prenoms?|prénoms?|noms?_?eleve|players|joueurs|classe)"\s*:/i.test(JSON.stringify(dat).replace(/"(nom)"\s*:/g, ''))) throw new Error('Données d\'élèves possibles : à vérifier à la main avant publication');
 fs.writeFileSync(dos + '/' + nom, octets);
 const s = v => JSON.stringify(String(v || '').trim());
-const fiche = `    { app: '${p.app}', titre: ${s(f.titre)}, fichier: 'modeles/${p.app}/${nom}',\n      activite: ${s(f.activite)}, niveau: ${s(f.niveau)}, auteur: ${s(f.auteur)}, date: '${new Date().toISOString().slice(0, 10)}',\n      desc: ${s(f.desc)} },\n\n`;
+/* Rubrique (StepEPS) : un modèle avec une séance va dans « Séances », sinon dans « Enchaînements & blocs » */
+let rub = ''; if (p.app === 'stepeps') { try { rub = (JSON.parse(octets.toString('utf8')).seances || []).length ? 'seances' : 'enchainements'; } catch { } }
+const fiche = `    { app: '${p.app}', titre: ${s(f.titre)}, fichier: 'modeles/${p.app}/${nom}',${rub ? ` rubrique: '${rub}',` : ''}\n      activite: ${s(f.activite)}, niveau: ${s(f.niveau)}, auteur: ${s(f.auteur)}, date: '${new Date().toISOString().slice(0, 10)}',\n      desc: ${s(f.desc)} },\n\n`;
 if (!/\n  modeles: \[\n/.test(cat)) throw new Error('Liste « modeles » introuvable dans catalogue.js');
 fs.writeFileSync(CAT, cat.replace(/\n  modeles: \[\n/, '\n  modeles: [\n' + fiche));
 new Function(fs.readFileSync(CAT, 'utf8'));                       // le catalogue doit rester un JavaScript valide

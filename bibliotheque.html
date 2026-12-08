@@ -26,6 +26,8 @@
   select.sel{appearance:none;padding:.55rem 2.2rem .55rem 1rem;border-radius:999px;border:1.5px solid var(--sand2);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236B3A22' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 1rem center;font:inherit;font-size:.85rem;color:var(--ink2)}
   .result{font-size:.85rem;color:var(--mute);margin-left:auto}
   .models{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem;padding:2rem 0}
+  .rub{grid-column:1/-1;display:flex;align-items:baseline;gap:.6rem;font-family:var(--display);font-size:1.45rem;color:var(--ink);margin-top:.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--sand)}.rub:first-child{margin-top:0}.rub small{font-family:inherit;font-size:.85rem;color:var(--ink3);font-weight:600}
+  .rub-vide{grid-column:1/-1;font-size:.9rem;color:var(--ink3);margin:-.4rem 0 .4rem}
   .model{background:var(--paper);border:1.5px solid var(--sand);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
   .model:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--o5)}
   .model .band{height:86px;padding:1rem 1.1rem;display:flex;align-items:flex-start;justify-content:space-between;color:#fff;position:relative}
@@ -295,7 +297,7 @@
       && (!nq || norm([m.titre, m.desc, m.activite, m.niveau, m.auteur, APPS[m.app]?.nom].join(' ')).includes(nq)));
     list.sort(sort === 'az' ? (a, b) => a.titre.localeCompare(b.titre, 'fr') : (a, b) => (b.date || '').localeCompare(a.date || '') || a.i - b.i);
     $('#result').textContent = `${list.length} modèle${list.length > 1 ? 's' : ''}`;
-    $('#models').innerHTML = list.length ? list.map(m => {
+    const carte = m => {
       const a = APPS[m.app] || {};
       return `<article class="model">
         <div class="band" style="background:${grad(a.couleur)}"><img src="${esc(a.icon)}" alt=""><span class="fmt">${esc(a.format || '')}</span></div>
@@ -303,14 +305,19 @@
           <span class="typ">${esc(a.type || '')} · ${esc(a.nom || m.app)}</span>
           <h3>${esc(m.titre)}</h3>
           <p>${esc(m.desc)}</p>
-          <div class="tags">${m.activite ? `<span>🏅 ${esc(m.activite)}</span>` : ''}${m.niveau ? `<span>🎓 ${esc(m.niveau)}</span>` : ''}</div>
+          <div class="tags">${m.rubrique && a.rubriques?.[m.rubrique] ? `<span>${esc(a.rubriques[m.rubrique])}</span>` : ''}${m.activite ? `<span>🏅 ${esc(m.activite)}</span>` : ''}${m.niveau ? `<span>🎓 ${esc(m.niveau)}</span>` : ''}</div>
           <div class="meta"><span>par ${esc(m.auteur || '—')}</span><span>${fmtDate(m.date)}</span></div>
           <div class="acts">
             <button class="btn btn-ghost btn-sm" data-open="${m.i}">👁 Aperçu</button>
             <a class="btn btn-o btn-sm" href="${esc(ROOT + m.fichier)}" download="${esc(fileName(m.fichier))}" data-dl="${m.i}">⬇ Télécharger${DEP && m.app === DEP ? ' et importer' : ''}</a>
           </div>
         </div></article>`;
-    }).join('') : '<p class="empty">Aucun modèle pour ces filtres… pour l\'instant ! <a href="#proposer">Proposez le vôtre →</a></p>';
+    };
+    const vide = '<p class="empty">Aucun modèle pour ces filtres… pour l\'instant ! <a href="#proposer">Proposez le vôtre →</a></p>', RB = fApp && APPS[fApp]?.rubriques;
+    /* Appli filtrée qui déclare des rubriques (ex. StepEPS) : une section par rubrique */
+    $('#models').innerHTML = RB ? Object.entries(RB).concat(list.some(m => !RB[m.rubrique]) ? [['', 'Autres modèles']] : []).map(([k, t]) => { const L = list.filter(m => k ? m.rubrique === k : !RB[m.rubrique]);
+        return `<h3 class="rub">${esc(t)} <small>${L.length} modèle${L.length > 1 ? 's' : ''}</small></h3>` + (L.length ? L.map(carte).join('') : '<p class="rub-vide">Rien pour l\'instant dans cette rubrique.</p>'); }).join('')
+      : list.length ? list.map(carte).join('') : vide;
     const u = new URL(location.href); fApp ? u.searchParams.set('app', fApp) : u.searchParams.delete('app'); history.replaceState(null, '', u);
   }
   $('#appchips').addEventListener('click', e => { const b = e.target.closest('button.chip'); if (!b) return; fApp = b.dataset.app; render(); });
