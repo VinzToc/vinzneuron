@@ -279,3 +279,7 @@ dialog.modal[open]{display:flex;flex-direction:column}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+/* six rubriques : pas de retour à la ligne sur les écrans moyens */
+.nav ul a{white-space:nowrap}
+@media(min-width:900px) and (max-width:1180px){.nav .wrap{gap:1rem}.nav ul{gap:.9rem}.nav .cta{display:none}}
